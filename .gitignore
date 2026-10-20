@@ -1,0 +1,8 @@
+/config.php
+/data/*
+!/data/.gitkeep
+/app/vendor/
+/public_html/uploads/*
+!/public_html/uploads/.htaccess
+!/public_html/uploads/.gitkeep
+.env
