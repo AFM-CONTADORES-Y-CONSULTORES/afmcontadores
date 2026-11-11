@@ -7,6 +7,10 @@
 <title><?= h($titulo) ?> | <?= h(cfg('sitio.nombre', 'Sitio')) ?></title>
 <?php if ($descripcion !== ''): ?><meta name="description" content="<?= h($descripcion) ?>"><?php endif; ?>
 <?php if ($noindex): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>

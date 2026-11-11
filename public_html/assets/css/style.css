@@ -1,16 +1,71 @@
+:root {
+  /* Colores corporativos */
+  --color-primary: #0047BA;
+  --color-primary-alt: #3755C3;
+
+  /* Textos */
+  --color-text: #1A1D20;
+  --color-text-secondary: #44474D;
+
+  /* Fondos */
+  --color-background: #FFFFFF;
+  --color-background-soft: #EAEDFF;
+  --color-background-contact: #D9E3F5;
+
+  /* Bordes y elementos neutros */
+  --color-border: #E8E8E9;
+
+  /* Tipografías */
+  --font-primary: "Montserrat", sans-serif;
+  --font-heading: "Merriweather", serif;
+  --font-secondary: "Plus Jakarta Sans", sans-serif;
+
+  /* Tamaños tipográficos */
+  --font-size-sm: 13px;
+  --font-size-base: 16px;
+  --font-size-lg: 20px;
+  --font-size-form-title: 25px;
+  --font-size-heading: 39px;
+  --font-size-hero: 61px;
+
+  /* Pesos tipográficos */
+  --font-regular: 400;
+  --font-semibold: 600;
+  --font-bold: 700;
+}
+
+
 * {
   box-sizing: border-box;
 }
 
+.section {
+  padding: 80px 24px;
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.section h1{
+  font-family: var(--font-primary);
+  font-size: var(--font-size-hero);
+  font-weight: 700;
+}
+
+.section-tittle {
+  font-family: var(--font-heading);
+  font-size: 39px;
+  font-weight: 700;
+}
+
 body {
   margin: 0;
-  background: #fff;
-  color: #222;
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
 }
 
 a {
-  color: #1f5f8b;
+  color: var(--color-primary);
 }
 
 .contenedor {
@@ -20,7 +75,7 @@ a {
 }
 
 .site-header {
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .site-header .contenedor {
@@ -45,8 +100,8 @@ nav a {
 }
 
 .site-footer {
-  border-top: 1px solid #ddd;
-  color: #666;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -61,7 +116,7 @@ input[type="email"],
 input[type="password"] {
   width: 100%;
   padding: 0.55rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   font: inherit;
 }
@@ -72,8 +127,8 @@ button {
   padding: 0.55rem 1.1rem;
   border: 0;
   border-radius: 6px;
-  background: #1f5f8b;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-background);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
