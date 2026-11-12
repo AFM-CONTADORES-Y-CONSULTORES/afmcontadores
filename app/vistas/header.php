@@ -16,43 +16,17 @@
 <header class="site-header">
   <div class="contenedor header-content">
 
-    <!-- Logotipo -->
-    <a class="marca" href="/" aria-label="AFM - Inicio">
-      <img
-        src="/assets/img/afm-logo.png"
-        alt="AFM Contadores y Consultores"
-        class="header-logo"
-      >
+    <a class="marca" href="/">
+      <?= h(cfg('sitio.nombre', 'AFM Contadores')) ?>
     </a>
 
-    <!-- Navegación -->
     <nav class="site-nav" aria-label="Navegación principal">
-
-      <a
-        href="/#inicio"
-        class="<?= $titulo === 'Inicio' ? 'nav-active' : '' ?>"
-      >
-        Inicio
-      </a>
-
+      <a href="/#inicio">Inicio</a>
       <a href="/#servicios">Servicios</a>
       <a href="/#novedades">Novedades</a>
       <a href="/#nosotros">Nosotros</a>
       <a href="/#contacto">Contacto</a>
-
     </nav>
-
-    <!-- Acceso al administrador -->
-    <a
-      class="header-user"
-      href="/admin/login.php"
-      aria-label="Acceso al administrador"
-    >
-      <img
-        src="/assets/img/user-icon.svg"
-        alt=""
-      >
-    </a>
 
   </div>
 </header>
