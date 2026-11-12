@@ -143,4 +143,57 @@ function no_encontrado()
     exit;
 }
 
+// ---------- correo ----------
+function enviar_correo_contacto(array $datos)
+{
+    $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+    $host = (string)cfg('smtp.host', 'localhost');
+    $port = (int)cfg('smtp.port', 465);
+    $user = (string)cfg('smtp.user', '');
+    $pass = (string)cfg('smtp.pass', '');
+    $from = (string)cfg('smtp.from', '');
+    $to   = (string)cfg('smtp.to', '');
+
+    if ($from === '') {
+        $from = 'no-responder@afmcontadores.com';
+    }
+    if ($to === '') {
+        $to = 'contacto@afmcontadores.com';
+    }
+
+    $mail->CharSet = 'UTF-8';
+    $mail->isSMTP();
+    $mail->Host = $host;
+    $mail->Port = $port;
+
+    if ($user !== '') {
+        $mail->SMTPAuth   = true;
+        $mail->Username   = $user;
+        $mail->Password   = $pass;
+        $mail->SMTPSecure = ($port === 465)
+            ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS
+            : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+    } else {
+        $mail->SMTPAuth    = false;
+        $mail->SMTPSecure  = '';
+        $mail->SMTPAutoTLS = false;
+    }
+
+    $mail->setFrom($from, (string)cfg('sitio.nombre', 'AFM Contadores'));
+    $mail->addAddress($to);
+    $mail->addReplyTo($datos['correo'], $datos['nombre']);
+
+    $mail->Subject = 'Nueva consulta web: ' . $datos['servicio_nombre'] . ' — ' . $datos['nombre'];
+    $telefonoTxt   = ($datos['telefono'] !== '') ? $datos['telefono'] : 'No proporcionado';
+
+    $mail->Body = "Se ha recibido una nueva consulta desde el sitio web de AFM Contadores:\n\n"
+        . "Nombre: " . $datos['nombre'] . "\n"
+        . "Correo: " . $datos['correo'] . "\n"
+        . "Teléfono: " . $telefonoTxt . "\n"
+        . "Servicio de interés: " . $datos['servicio_nombre'] . "\n\n"
+        . "Mensaje:\n" . $datos['mensaje'] . "\n";
+
+    $mail->send();
+}
+
 require APP_PATH . '/auth.php';
