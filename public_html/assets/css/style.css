@@ -39,22 +39,60 @@
   box-sizing: border-box;
 }
 
-.section {
-  padding: 80px 24px;
+
+/* =====================================
+   HERO - HOME
+===================================== */
+
+.hero {
   background: var(--color-primary);
   color: var(--color-background);
+
+  padding: 100px 24px;
+  text-align: center;
 }
 
-.section h1{
+.hero-content {
+  max-width: 1000px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero h1 {
+  margin: 0;
+
   font-family: var(--font-primary);
   font-size: var(--font-size-hero);
-  font-weight: 700;
+  font-weight: var(--font-bold);
+  line-height: 1.15;
 }
 
-.section-tittle {
+.hero p {
+  margin: 0;
+
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-semibold);
+}
+
+.btn-hero {
+  background: var(--color-background);
+  color: var(--color-primary);
+  border: 1px solid var(--color-background);
+}
+
+.btn-hero:hover {
+  background: var(--color-background-soft);
+}
+
+.section-title {
   font-family: var(--font-heading);
-  font-size: 39px;
-  font-weight: 700;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-bold);
 }
 
 body {
