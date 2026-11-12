@@ -15,11 +15,20 @@
 </head>
 <body>
 <header class="site-header">
-  <div class="contenedor">
-    <a class="marca" href="/"><?= h(cfg('sitio.nombre', 'Sitio')) ?></a>
-    <nav>
-      <a href="/">Inicio</a>
+  <div class="contenedor header-content">
+
+    <a class="marca" href="/">
+      <?= h(cfg('sitio.nombre', 'AFM Contadores')) ?>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="/#inicio">Inicio</a>
+      <a href="/#servicios">Servicios</a>
+      <a href="/#novedades">Novedades</a>
+      <a href="/#nosotros">Nosotros</a>
+      <a href="/#contacto">Contacto</a>
     </nav>
+
   </div>
 </header>
 <main class="contenedor">
