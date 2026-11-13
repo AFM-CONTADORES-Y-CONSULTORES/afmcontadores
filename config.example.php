@@ -6,6 +6,13 @@ return [
     'sitio'    => [
         'nombre' => 'AFM Contadores',
     ],
+    'login' => [
+	    'driver'      => 'auto',
+	    'max_cuenta'  => 5,
+	    'max_ip'      => 5,
+	    'ventana_seg' => 900,
+	    'bloqueo_seg' => 900,
+    ],
     'smtp' => [
         'host' => 'localhost',
         'port' => 465,
