@@ -1,6 +1,102 @@
 <?php
 require dirname(__DIR__) . '/app/bootstrap.php';
 
+/**
+ * ISR 2026 para sueldos, antes de subsidio y ajustes.
+ * Anexo 8 RMF 2026, apartado B, tablas IV y V.
+ */
+function calcular_isr_2026(
+    float $ingreso,
+    string $periodicidad
+): array {
+    $tarifas = [
+        'mensual' => [
+            [0.01, 844.59, 0.00, 1.92],
+            [844.60, 7168.51, 16.22, 6.40],
+            [7168.52, 12598.02, 420.95, 10.88],
+            [12598.03, 14644.64, 1011.68, 16.00],
+            [14644.65, 17533.64, 1339.14, 17.92],
+            [17533.65, 35362.83, 1856.84, 21.36],
+            [35362.84, 55736.68, 5665.16, 23.52],
+            [55736.69, 106410.50, 10457.09, 30.00],
+            [106410.51, 141880.66, 25659.23, 32.00],
+            [141880.67, 425641.99, 37009.69, 34.00],
+            [425642.00, INF, 133488.54, 35.00],
+        ],
+
+        'quincenal' => [
+            [0.01, 416.70, 0.00, 1.92],
+            [416.71, 3537.15, 7.95, 6.40],
+            [3537.16, 6216.15, 207.75, 10.88],
+            [6216.16, 7225.95, 499.20, 16.00],
+            [7225.96, 8651.40, 660.75, 17.92],
+            [8651.41, 17448.75, 916.20, 21.36],
+            [17448.76, 27501.60, 2795.25, 23.52],
+            [27501.61, 52505.25, 5159.70, 30.00],
+            [52505.26, 70006.95, 12660.75, 32.00],
+            [70006.96, 210020.70, 18261.30, 34.00],
+            [210020.71, INF, 65866.05, 35.00],
+        ],
+    ];
+
+    if (
+        !isset($tarifas[$periodicidad]) ||
+        !is_finite($ingreso) ||
+        $ingreso <= 0
+    ) {
+        throw new InvalidArgumentException(
+            'Ingreso o periodicidad no válidos.'
+        );
+    }
+
+    $ingreso = round($ingreso, 2);
+
+    foreach ($tarifas[$periodicidad] as $fila) {
+        [
+            $limiteInferior,
+            $limiteSuperior,
+            $cuotaFija,
+            $porcentaje
+        ] = $fila;
+
+        if (
+            $ingreso >= $limiteInferior &&
+            $ingreso <= $limiteSuperior
+        ) {
+            $excedente = round(
+                $ingreso - $limiteInferior,
+                2
+            );
+
+            $impuestoMarginal = round(
+                $excedente * $porcentaje / 100,
+                2
+            );
+
+            $isr = round(
+                $cuotaFija + $impuestoMarginal,
+                2
+            );
+
+            return [
+                'ingreso' => $ingreso,
+                'periodicidad' => $periodicidad,
+                'limite_inferior' => $limiteInferior,
+                'cuota_fija' => $cuotaFija,
+                'porcentaje' => $porcentaje,
+                'excedente' => $excedente,
+                'impuesto_marginal' => $impuestoMarginal,
+                'isr_antes_subsidio' => $isr,
+            ];
+        }
+    }
+
+    throw new RuntimeException(
+        'No se encontró una tarifa para este ingreso.'
+    );
+}
+
+
 iniciar_sesion();
 
 $serviciosOpciones = [
@@ -27,7 +123,33 @@ $form = [
 ];
 
 $metodo = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
-if ($metodo === 'POST') {
+
+$periodosIsr = [
+    'mensual' => 'Mensual',
+    'quincenal' => 'Quincenal (15 días)',
+];
+$ingresoIsr = '';
+$periodicidadIsr = 'mensual';
+$errorIsr = '';
+$resultadoIsr = null;
+$esFormularioIsr = $metodo === 'POST' && ($_POST['formulario'] ?? '') === 'isr';
+
+if ($esFormularioIsr) {
+    $ingresoIsr = trim((string) ($_POST['ingreso'] ?? ''));
+    $periodicidadIsr = (string) ($_POST['periodicidad'] ?? '');
+
+    if (!csrf_valido()) {
+        $errorIsr = 'La sesión expiró. Intenta nuevamente.';
+    } elseif (!preg_match('/^\d{1,9}(?:\.\d{1,2})?$/D', $ingresoIsr) || (float) $ingresoIsr <= 0) {
+        $errorIsr = 'Ingresa un monto válido mayor que cero, con hasta dos decimales.';
+    } elseif (!array_key_exists($periodicidadIsr, $periodosIsr)) {
+        $errorIsr = 'Selecciona una periodicidad válida.';
+    } else {
+        $resultadoIsr = calcular_isr_2026((float) $ingresoIsr, $periodicidadIsr);
+    }
+}
+
+if ($metodo === 'POST' && !$esFormularioIsr) {
     $form['nombre']   = trim((string)(isset($_POST['nombre']) ? $_POST['nombre'] : ''));
     $form['correo']   = trim((string)(isset($_POST['correo']) ? $_POST['correo'] : ''));
     $form['telefono'] = trim((string)(isset($_POST['telefono']) ? $_POST['telefono'] : ''));
@@ -159,6 +281,237 @@ cabecera('Inicio', 'Consultoría contable y fiscal');
             </ul>
         </article>
     </div>
+</section>
+
+<section class="isr" id="calculadora-isr" aria-labelledby="isr-titulo">
+
+    <!-- Encabezado -->
+    <div class="isr-encabezado">
+
+        <h1 id="isr-titulo">
+            Calculadora de ISR 2026
+        </h1>
+
+        <p>
+            Obtén una estimación del ISR sobre tu
+            sueldo según la tarifa mensual o de 15 días.
+        </p>
+
+    </div>
+
+    <div class="isr-contenido">
+
+        <!-- Formulario -->
+        <section
+            class="isr-formulario"
+            aria-labelledby="isr-datos"
+        >
+
+            <h2 id="isr-datos">
+                Datos de tu ingreso
+            </h2>
+
+            <p class="isr-descripcion">
+                Introduce el ingreso gravable del
+                periodo antes de retenciones.
+            </p>
+
+            <?php if ($errorIsr !== ''): ?>
+                <p class="isr-alerta" role="alert">
+                    <?= h($errorIsr) ?>
+                </p>
+            <?php endif; ?>
+
+            <form
+                method="post"
+                action="/#calculadora-isr"
+            >
+
+                <?= csrf_campo() ?>
+                <input type="hidden" name="formulario" value="isr">
+
+                <div class="isr-campo">
+
+                    <label for="ingreso">
+                        Ingreso gravable (MXN)
+                        <span class="isr-requerido">*</span>
+                    </label>
+
+                    <div class="isr-monto">
+                        <span class="isr-simbolo" aria-hidden="true">$</span>
+                        <input
+                            type="number"
+                            id="ingreso"
+                            name="ingreso"
+                            min="0.01"
+                            max="999999999.99"
+                            step="0.01"
+                            placeholder="0.00"
+                            value="<?= h($ingresoIsr) ?>"
+                            required
+                        >
+                    </div>
+
+                    <small>
+                        Ingresa el monto gravable
+                        correspondiente al periodo.
+                    </small>
+
+                </div>
+
+                <div class="isr-campo">
+
+                    <label for="periodicidad">
+                        Periodicidad
+                        <span class="isr-requerido">*</span>
+                    </label>
+
+                    <select
+                        id="periodicidad"
+                        name="periodicidad"
+                        required
+                    >
+
+                        <?php foreach ($periodosIsr as $clave => $nombre): ?>
+
+                            <option
+                                value="<?= h($clave) ?>"
+                                <?= $periodicidadIsr === $clave ? 'selected' : '' ?>
+                            >
+                                <?= h($nombre) ?>
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+                </div>
+
+                <!-- Botón original de AFM -->
+                <button
+                    type="submit"
+                    class="btn-enviar"
+                >
+                    Calcular ISR
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Resultados -->
+        <section
+            class="isr-resultados"
+            aria-labelledby="isr-resultado-titulo"
+        >
+
+            <h2 id="isr-resultado-titulo">
+                Resultado de la estimación
+            </h2>
+
+            <div
+                class="isr-resultado-principal"
+                aria-live="polite"
+            >
+
+                <span>
+                    ISR según tarifa, antes de subsidio
+                </span>
+
+                <p class="isr-cantidad">
+                    <?= $resultadoIsr !== null
+                        ? '$' . number_format(
+                            $resultadoIsr['isr_antes_subsidio'],
+                            2
+                        )
+                        : '—'
+                    ?>
+                </p>
+
+                <span class="isr-estado">
+                    Tarifas de ISR 2026
+                </span>
+
+            </div>
+
+            <!-- Desglose -->
+            <dl class="isr-resumen">
+
+                <div class="isr-resumen-fila">
+                    <dt>Ingreso gravable</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? '$' . number_format($resultadoIsr['ingreso'], 2)
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+                <div class="isr-resumen-fila">
+                    <dt>Periodicidad</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? h($periodosIsr[$resultadoIsr['periodicidad']])
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+                <div class="isr-resumen-fila">
+                    <dt>Límite inferior</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? '$' . number_format($resultadoIsr['limite_inferior'], 2)
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+                <div class="isr-resumen-fila">
+                    <dt>Excedente</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? '$' . number_format($resultadoIsr['excedente'], 2)
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+                <div class="isr-resumen-fila">
+                    <dt>Tasa marginal</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? number_format($resultadoIsr['porcentaje'], 2) . '%'
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+                <div class="isr-resumen-fila">
+                    <dt>Impuesto marginal</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? '$' . number_format($resultadoIsr['impuesto_marginal'], 2)
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+                <div class="isr-resumen-fila">
+                    <dt>Cuota fija</dt>
+                    <dd>
+                        <?= $resultadoIsr !== null
+                            ? '$' . number_format($resultadoIsr['cuota_fija'], 2)
+                            : '—'
+                        ?>
+                    </dd>
+                </div>
+
+            </dl>
+
+        </section>
+
+    </div>
+
 </section>
 
 <section id="novedades">
@@ -354,4 +707,19 @@ cabecera('Inicio', 'Consultoría contable y fiscal');
         </form>
     </article>
 </section>
+
+<script>
+(function () {
+    const ingreso = document.getElementById('ingreso');
+    if (!ingreso) return;
+    ingreso.addEventListener('blur', function () {
+        if (this.value.trim() === '') return;
+        const numero = Number(this.value);
+        if (Number.isFinite(numero) && numero >= 0 && numero <= 999999999.99) {
+            this.value = numero.toFixed(2);
+        }
+    });
+})();
+</script>
+
 <?php pie();
