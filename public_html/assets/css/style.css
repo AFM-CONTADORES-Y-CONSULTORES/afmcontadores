@@ -998,13 +998,134 @@ nav a:hover {
 
 /* 9. Footer */
 .site-footer {
-  border-top: 1px solid var(--color-secundario-light-active);
-  color: var(--color-secundario-normal);
-  font-size: var(--text-13);
+  margin-top: 2rem;
+  background-color: var(--color-primario-oscuro-normal);
+  color: var(--color-primario-oscuro-light-active);
+  font-size: var(--text-16);
 }
 
 .site-footer .contenedor {
-  padding-block: 1.5rem;
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding-bottom: 2.875rem;
+}
+
+.footer-columna h4 {
+  margin: 0 0 1rem;
+  font-size: var(--text-16);
+  font-weight: 700;
+  line-height: var(--leading-heading);
+  color: var(--color-fondo-normal);
+}
+
+.footer-lista-servicios,
+.footer-lista-canales {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.footer-lista-servicios li,
+.footer-lista-canales li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  line-height: 1.4;
+}
+
+.footer-lista-servicios li {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-lista-canales img {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.footer-lista-servicios a,
+.footer-lista-canales a {
+  color: var(--color-primario-oscuro-light-active);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-lista-servicios a:hover,
+.footer-lista-canales a:hover {
+  color: var(--color-fondo-normal);
+}
+
+.footer-comunidad-texto {
+  margin: 0 0 1rem;
+  line-height: 1.4;
+}
+
+.footer-redes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: rgba(250, 248, 255, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.footer-redes a:hover {
+  background-color: var(--color-primario-normal);
+}
+
+.footer-inferior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(234, 237, 255, 0.2);
+  font-size: 0.875rem;
+}
+
+.footer-inferior p {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer .contenedor {
+    padding-top: 2.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-inferior {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* 10. Formularios y alertas */
