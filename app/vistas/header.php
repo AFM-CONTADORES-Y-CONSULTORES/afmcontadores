@@ -10,7 +10,7 @@
     <meta name="description" content="<?= h($descripcion) ?>"><?php endif; ?>
     <?php if ($noindex): ?>
     <meta name="robots" content="noindex, nofollow"><?php endif; ?>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261113-isr3">
 </head>
 
 <body>
@@ -28,8 +28,8 @@
             <nav>
                 <a href="/#inicio" data-text="Inicio">Inicio</a>
                 <a href="/#servicios" data-text="Servicios">Servicios</a>
+                <a href="/#calculadora-isr" data-text="Calculadora ISR">Calculadora ISR</a>
                 <a href="/#novedades" data-text="Novedades">Novedades</a>
-                <a href="/calculadora_isr.php" data-text="Calculadora ISR">Calculadora ISR</a>
                 <a href="/#nosotros" data-text="Nosotros">Nosotros</a>
                 <a href="/#contacto" data-text="Contacto">Contacto</a>
             </nav>
