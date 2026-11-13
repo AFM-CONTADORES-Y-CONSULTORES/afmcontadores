@@ -1,0 +1,226 @@
+.isr {
+    width: 100%;
+    padding: 48px 0 64px;
+}
+
+/* Encabezado */
+
+.isr-encabezado {
+    max-width: 760px;
+    margin-bottom: 36px;
+}
+
+.isr-etiqueta {
+    color: var(--color-primario-normal);
+    font-size: var(--text-13);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.isr-encabezado h1 {
+    margin: 12px 0;
+    color: var(--color-texto-normal);
+    font-size: var(--text-39);
+    line-height: var(--leading-heading);
+}
+
+.isr-encabezado p {
+    margin: 0;
+    color: var(--color-secundario-dark-hover);
+    font-size: var(--text-16);
+}
+
+/* Distribución */
+
+.isr-contenido {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.isr-formulario,
+.isr-resultados {
+    padding: 32px;
+    border-radius: 16px;
+}
+
+.isr-formulario {
+    border: 1px solid
+        var(--color-primario-oscuro-light-active);
+    background: var(--color-fondo-normal);
+}
+
+.isr-resultados {
+    background: var(--color-primario-light-hover);
+}
+
+.isr-formulario h2,
+.isr-resultados h2 {
+    margin: 0 0 12px;
+    font-size: var(--text-20);
+    color: var(--color-texto-normal);
+}
+
+.isr-descripcion {
+    margin: 0 0 28px;
+    color: var(--color-secundario-dark-hover);
+}
+
+/* Formulario */
+
+.isr-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.isr-campo label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.isr-requerido {
+    color: #ba1a1a;
+}
+
+.isr-campo input,
+.isr-campo select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--color-primario-light);
+    color: var(--color-texto-normal);
+    font: inherit;
+}
+
+.isr-campo input:focus-visible,
+.isr-campo select:focus-visible {
+    outline: 2px solid var(--color-primario-normal);
+    outline-offset: 2px;
+}
+
+.isr-campo small {
+    color: var(--color-secundario-dark-hover);
+    font-size: var(--text-13);
+}
+
+/* El botón usa .btn-enviar del style.css original. */
+
+/* Resultado */
+
+.isr-resultado-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 0;
+    border-top: 1px solid
+        var(--color-primario-light-active);
+    border-bottom: 1px solid
+        var(--color-primario-light-active);
+}
+
+.isr-resultado-principal > span:first-child {
+    font-size: 14px;
+    color: var(--color-secundario-dark-hover);
+}
+
+.isr-cantidad {
+    margin: 0;
+    font-size: var(--text-39);
+    font-weight: 700;
+    color: var(--color-texto-normal);
+}
+
+.isr-estado {
+    font-size: var(--text-13);
+    color: var(--color-secundario-dark-hover);
+}
+
+/* Desglose */
+
+.isr-resumen {
+    margin: 0;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.isr-resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-size: var(--text-16);
+}
+
+.isr-resumen-fila dt {
+    color: var(--color-secundario-dark-hover);
+}
+
+.isr-resumen-fila dd {
+    margin: 0;
+    color: var(--color-texto-normal);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Mensajes */
+
+.isr-aviso {
+    margin: 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--color-primario-light);
+    font-size: var(--text-13);
+    color: var(--color-secundario-dark-hover);
+}
+
+.isr-alerta {
+    margin: 0 0 24px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid #cf222e;
+    background: #ffebe9;
+    color: #a40e26;
+    font-size: 14px;
+}
+
+.isr-nota-final {
+    max-width: 960px;
+    margin: 28px 0 0;
+    font-size: var(--text-13);
+    color: var(--color-secundario-dark-hover);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .isr-contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .isr {
+        padding: 32px 0 48px;
+    }
+
+    .isr-encabezado h1 {
+        font-size: var(--text-31);
+    }
+
+    .isr-formulario,
+    .isr-resultados {
+        padding: 24px;
+    }
+
+    .isr-resumen-fila {
+        font-size: 14px;
+    }
+}

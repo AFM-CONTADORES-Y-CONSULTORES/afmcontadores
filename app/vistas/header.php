@@ -29,6 +29,7 @@
                 <a href="/#inicio" data-text="Inicio">Inicio</a>
                 <a href="/#servicios" data-text="Servicios">Servicios</a>
                 <a href="/#novedades" data-text="Novedades">Novedades</a>
+                <a href="/calculadora_isr.php" data-text="Calculadora ISR">Calculadora ISR</a>
                 <a href="/#nosotros" data-text="Nosotros">Nosotros</a>
                 <a href="/#contacto" data-text="Contacto">Contacto</a>
             </nav>
