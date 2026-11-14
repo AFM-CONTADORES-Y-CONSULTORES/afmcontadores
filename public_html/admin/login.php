@@ -6,20 +6,33 @@ if (usuario_actual()) {
 }
 
 $error = '';
+$correo = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $correo = trim((string)(isset($_POST['correo']) ? $_POST['correo'] : ''));
+
     if (!csrf_valido()) {
         $error = 'La sesión caducó. Recarga la página e inténtalo de nuevo.';
     } else {
         $r = login_intentar(
-            trim((string)(isset($_POST['correo']) ? $_POST['correo'] : '')),
+            $correo,
             (string)(isset($_POST['password']) ? $_POST['password'] : '')
         );
         if ($r === 'ok') {
             redirigir('/admin/');
         }
-        $error = ($r === 'bloqueado')
-            ? 'Demasiados intentos. Espera 15 minutos.'
-            : 'Correo o contraseña incorrectos.';
+
+        if ($r === 'bloqueado') {
+            $restante = login_bloqueo_restante($correo);
+            $minutos = max(1, (int)ceil($restante / 60));
+            http_response_code(429);
+            if ($restante > 0) {
+                header('Retry-After: ' . $restante);
+            }
+            $error = 'Demasiados intentos. Inténtalo de nuevo en ' . $minutos . ' min.';
+        } else {
+            $error = 'Correo o contraseña incorrectos.';
+        }
     }
 }
 
@@ -30,7 +43,7 @@ cabecera('Acceso', '', true);
 <form method="post" autocomplete="off">
   <?= csrf_campo() ?>
   <label for="correo">Correo</label>
-  <input type="email" id="correo" name="correo" required autofocus>
+  <input type="email" id="correo" name="correo" required autofocus value="<?= h($correo) ?>">
   <label for="password">Contraseña</label>
   <input type="password" id="password" name="password" required>
   <button type="submit">Entrar</button>

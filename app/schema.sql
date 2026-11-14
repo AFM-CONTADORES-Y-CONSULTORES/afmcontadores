@@ -37,6 +37,8 @@ BEGIN
    WHERE articulo_id = NEW.articulo_id;
 END;
 
+-- En el respaldo SQLite del account-lockout, la columna `ip` almacena el
+-- identificador hasheado de la llave: cuenta:<hash> o ip:<hash>.
 CREATE TABLE IF NOT EXISTS login_intentos (
   id      INTEGER PRIMARY KEY AUTOINCREMENT,
   ip      TEXT NOT NULL,
@@ -44,3 +46,10 @@ CREATE TABLE IF NOT EXISTS login_intentos (
 );
 
 CREATE INDEX IF NOT EXISTS idx_login_intentos_ip ON login_intentos (ip, hora);
+
+CREATE TABLE IF NOT EXISTS login_bloqueos (
+  clave  TEXT PRIMARY KEY,
+  expira INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_login_bloqueos_expira ON login_bloqueos (expira);

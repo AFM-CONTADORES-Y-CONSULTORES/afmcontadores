@@ -20,6 +20,44 @@ docker compose exec -u www-data web php tools/instalar-cli.php 'María García' 
 
 Panel: http://localhost:8080/admin/login.php
 
+## Account-Lockout
+
+El login bloquea temporalmente una cuenta y una IP tras varios intentos fallidos.
+
+Configuración en `config.php` (los valores por defecto ya están en `config.example.php`):
+
+```php
+'login' => [
+    'driver'      => 'auto',   // auto | apcu | sqlite
+    'max_cuenta'  => 5,
+    'max_ip'      => 5,
+    'ventana_seg' => 900,      // ventana para contar fallos
+    'bloqueo_seg' => 900,      // duración del bloqueo
+],
+```
+
+- Motor principal: **APCu** (`apcu_inc`, `apcu_store` y TTL). La llave se deriva del correo normalizado y de la IP, nunca se guarda el correo en claro.
+- Respaldo automático: si APCu no está disponible (o `driver = 'sqlite'`), se usan las tablas `login_intentos` y `login_bloqueos` de SQLite. No hace falta migrar la base existente.
+- `driver = 'apcu'` también cae a SQLite si APCu no está habilitado, para no bloquear el acceso al panel.
+- El contador de cuenta se limpia al iniciar sesión correctamente; el de IP no, para no poder resetear la protección con una cuenta válida.
+- En el hosting, `.user.ini` **no puede** habilitar extensiones. Si APCu no está instalado, el sistema usa SQLite automáticamente.
+
+Verificar APCu en local:
+
+```bash
+docker compose exec web php -m | grep apcu
+docker compose exec web php -i | grep -E '^apc\.(enabled|shm_size)'
+```
+
+Probar el respaldo SQLite sin desinstalar APCu:
+
+```php
+// config.php
+'login' => ['driver' => 'sqlite', /* ... */],
+```
+
+> APCu es una caché por pool/servidor: si algún día se despliega en varios servidores, los contadores no se comparten entre ellos y convendría usar el driver SQLite o un almacén compartido.
+
 ## Revisar compatibilidad con PHP 7.4
 
 ```bash

@@ -196,4 +196,5 @@ function enviar_correo_contacto(array $datos)
     $mail->send();
 }
 
+require APP_PATH . '/login_lockout.php';
 require APP_PATH . '/auth.php';
