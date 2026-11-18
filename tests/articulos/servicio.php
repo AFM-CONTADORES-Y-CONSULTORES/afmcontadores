@@ -47,3 +47,11 @@ $r = articulos_guardar($pdo, ['titulo' => ' \t', 'contenido_md' => 'Contenido', 
 comprobar(isset($r['errores']['imagen']), 'Permitió retirar imagen de publicación.');
 comprobar(articulos_obtener_por_id($pdo, $id)['imagen'] === $anterior['imagen'], 'Error alteró imagen.');
 echo "OK: edición conserva metadatos e imagen y rechaza retirar la imagen requerida\n";
+articulos_retirar($pdo, $id, $directorio);
+comprobar(articulos_obtener_publicado($pdo, $anterior['slug']) === null, 'Eliminación dejó enlace público.');
+comprobar(articulos_contar($pdo, 1) === 0, 'Eliminación dejó contador.');
+try {
+    articulos_retirar($pdo, $id, $directorio);
+    throw new RuntimeException('Eliminó dos veces el mismo artículo.');
+} catch (OutOfBoundsException $e) {}
+echo "OK: retiro público y eliminación repetida controlada\n";

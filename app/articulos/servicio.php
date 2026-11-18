@@ -85,3 +85,20 @@ function articulos_guardar(PDO $pdo, array $entrada, array $archivo, $usuarioId,
     }
     return ['id' => $id, 'publicado' => $publicar, 'errores' => []];
 }
+
+function articulos_retirar(PDO $pdo, $id, $directorio)
+{
+    $pdo->exec('BEGIN IMMEDIATE');
+    try {
+        $articulo = articulos_obtener_por_id($pdo, $id);
+        if (!$articulo) {
+            throw new OutOfBoundsException('El artículo ya no está disponible.');
+        }
+        articulos_eliminar($pdo, $id);
+        $pdo->exec('COMMIT');
+    } catch (Throwable $e) {
+        $pdo->exec('ROLLBACK');
+        throw $e;
+    }
+    articulos_imagen_limpiar($pdo, $articulo['imagen'], $directorio);
+}

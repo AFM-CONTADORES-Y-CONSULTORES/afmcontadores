@@ -29,3 +29,18 @@ if (imagenArticulo) {
 }
 const erroresArticulo = document.querySelector('[data-errores]');
 if (erroresArticulo) erroresArticulo.focus();
+
+const confirmacionArticulo = document.querySelector('[data-confirmar-eliminacion]');
+if (confirmacionArticulo) {
+    let origen;
+    document.querySelectorAll('[data-eliminar-id]').forEach(boton => {
+        boton.addEventListener('click', () => {
+            origen = boton;
+            confirmacionArticulo.querySelector('input[name="id"]').value = boton.dataset.eliminarId;
+            confirmacionArticulo.querySelector('[data-titulo-eliminacion]').textContent = boton.dataset.eliminarTitulo;
+            confirmacionArticulo.showModal();
+        });
+    });
+    confirmacionArticulo.querySelector('[data-cancelar-eliminacion]').addEventListener('click', () => confirmacionArticulo.close());
+    confirmacionArticulo.addEventListener('close', () => { if (origen) origen.focus(); });
+}

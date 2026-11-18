@@ -139,3 +139,6 @@
 @media (min-width: 1352px) { .art-pagina { margin-inline: -32px; } }
 @media (max-width: 900px) { .art-detalle-columnas { grid-template-columns: 1fr; gap: 48px; } }
 @media (max-width: 480px) { .art-tarjeta { flex-basis: 88%; } .art-metadatos { gap: 12px; } }
+.art-boton-peligro { background: var(--art-error); }
+.art-boton-peligro:hover { background: #930e0e; }
+.art-dialogo p { overflow-wrap: anywhere; }

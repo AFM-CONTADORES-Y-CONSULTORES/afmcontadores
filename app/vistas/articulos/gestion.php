@@ -64,3 +64,16 @@
         </div>
     </div>
 </section>
+<dialog class="art-dialogo" data-confirmar-eliminacion aria-labelledby="eliminar-titulo" aria-describedby="eliminar-descripcion">
+    <form method="post" action="/admin/articulos/eliminar.php">
+        <?= csrf_campo() ?>
+        <?php foreach ($contexto as $campo => $valor): ?><input type="hidden" name="<?= h($campo) ?>" value="<?= h($valor) ?>"><?php endforeach; ?>
+        <input type="hidden" name="id" value="">
+        <h2 id="eliminar-titulo">Eliminar artículo</h2>
+        <p id="eliminar-descripcion">¿Quieres eliminar «<strong data-titulo-eliminacion></strong>»? Esta acción es permanente.</p>
+        <div class="art-dialogo-acciones">
+            <button class="art-boton art-boton-suave" type="button" data-cancelar-eliminacion autofocus>Cancelar</button>
+            <button class="art-boton art-boton-peligro" type="submit">Eliminar</button>
+        </div>
+    </form>
+</dialog>
