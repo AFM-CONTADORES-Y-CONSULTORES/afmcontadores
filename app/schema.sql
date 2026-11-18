@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS articulos (
   contenido_md     TEXT NOT NULL DEFAULT '',
   contenido_html   TEXT NOT NULL DEFAULT '',
   imagen           TEXT,
+  publicado_en     TEXT,
   publicado        INTEGER NOT NULL DEFAULT 0 CHECK (publicado IN (0, 1)),
   creado_en        TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en   TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP

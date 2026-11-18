@@ -7,7 +7,7 @@
 function articulos_columnas($conContenido = false)
 {
     $columnas = 'a.articulo_id, a.usuario_id, a.titulo, a.slug, a.resumen, '
-        . 'a.minutos_lectura, a.imagen, a.publicado, a.creado_en, a.actualizado_en, '
+        . 'a.minutos_lectura, a.imagen, a.publicado, a.publicado_en, a.creado_en, a.actualizado_en, '
         . "COALESCE(u.nombre, 'AFM Contadores y Consultores') AS autor";
     return $columnas . ($conContenido ? ', a.contenido_md, a.contenido_html' : '');
 }
@@ -47,8 +47,8 @@ function articulos_contar(PDO $pdo, $publicado = null, $busqueda = '')
 function articulos_listar_gestion(PDO $pdo, $publicado = null, $busqueda = '', $pagina = 1, $porPagina = 10, $orden = 'recientes')
 {
     $ordenes = [
-        'recientes' => 'a.creado_en DESC, a.articulo_id DESC',
-        'antiguos' => 'a.creado_en ASC, a.articulo_id ASC',
+        'recientes' => 'COALESCE(a.publicado_en, a.creado_en) DESC, a.articulo_id DESC',
+        'antiguos' => 'COALESCE(a.publicado_en, a.creado_en) ASC, a.articulo_id ASC',
         'titulo' => 'a.titulo COLLATE NOCASE ASC, a.articulo_id ASC',
     ];
     $ordenSql = isset($ordenes[$orden]) ? $ordenes[$orden] : $ordenes['recientes'];
@@ -80,7 +80,7 @@ function articulos_listar_publicados(PDO $pdo, $limite = 4, $excluirId = 0)
     $st = $pdo->prepare('SELECT ' . articulos_columnas() . ' FROM articulos a '
         . 'LEFT JOIN usuarios u ON u.usuario_id = a.usuario_id '
         . 'WHERE a.publicado = 1 AND a.articulo_id <> :excluir '
-        . 'ORDER BY a.creado_en DESC, a.articulo_id DESC LIMIT :limite');
+        . 'ORDER BY a.publicado_en DESC, a.articulo_id DESC LIMIT :limite');
     $st->bindValue(':excluir', (int)$excluirId, PDO::PARAM_INT);
     $st->bindValue(':limite', max(1, min(50, (int)$limite)), PDO::PARAM_INT);
     $st->execute();
@@ -110,8 +110,8 @@ function articulos_insertar(PDO $pdo, array $datos)
 {
     $base = articulos_slug_base($datos['titulo']);
     $sql = 'INSERT INTO articulos '
-        . '(usuario_id, titulo, slug, resumen, minutos_lectura, contenido_md, contenido_html, imagen, publicado) '
-        . 'VALUES (:usuario_id, :titulo, :slug, :resumen, :minutos_lectura, :contenido_md, :contenido_html, :imagen, :publicado)';
+        . '(usuario_id, titulo, slug, resumen, minutos_lectura, contenido_md, contenido_html, imagen, publicado, publicado_en) '
+        . 'VALUES (:usuario_id, :titulo, :slug, :resumen, :minutos_lectura, :contenido_md, :contenido_html, :imagen, :publicado, CASE WHEN :publicado = 1 THEN CURRENT_TIMESTAMP ELSE NULL END)';
     $parametros = [];
     foreach (['usuario_id', 'titulo', 'resumen', 'minutos_lectura', 'contenido_md', 'contenido_html', 'imagen', 'publicado'] as $campo) {
         $parametros[$campo] = $datos[$campo];
@@ -156,6 +156,15 @@ function articulos_actualizar(PDO $pdo, $id, array $datos)
 function articulos_eliminar(PDO $pdo, $id)
 {
     $st = $pdo->prepare('DELETE FROM articulos WHERE articulo_id = :id');
+    $st->execute(['id' => (int)$id]);
+    return $st->rowCount() > 0;
+}
+
+/** Solo la primera publicación fija la fecha; guardar cambios no altera el estado. */
+function articulos_publicar(PDO $pdo, $id)
+{
+    $st = $pdo->prepare('UPDATE articulos SET publicado = 1, publicado_en = CURRENT_TIMESTAMP '
+        . 'WHERE articulo_id = :id AND publicado = 0');
     $st->execute(['id' => (int)$id]);
     return $st->rowCount() > 0;
 }
