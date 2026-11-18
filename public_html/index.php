@@ -1,5 +1,6 @@
 <?php
 require dirname(__DIR__) . '/app/bootstrap.php';
+require APP_PATH . '/articulos/web.php';
 
 /**
  * ISR 2026 para sueldos, antes de subsidio y ajustes.
@@ -197,7 +198,7 @@ if ($metodo === 'POST' && !$esFormularioIsr) {
     }
 }
 
-cabecera('Inicio', 'Consultoría contable y fiscal');
+cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos());
 ?>
 <section id="inicio">
     <img src="/assets/img/hero-image.png" alt="Oficinas de AFM Contadores y Consultores" class="hero-img">
@@ -514,9 +515,7 @@ cabecera('Inicio', 'Consultoría contable y fiscal');
 
 </section>
 
-<section id="novedades">
-    <h2>Novedades</h2>
-</section>
+<?php require APP_PATH . '/vistas/articulos/novedades.php'; ?>
 
 <section id="nosotros">
     <div class="nosotros-contenido">
