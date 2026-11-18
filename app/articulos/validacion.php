@@ -5,14 +5,14 @@ const ARTICULOS_RESUMEN_MAX = 500;
 const ARTICULOS_CONTENIDO_MAX = 100000;
 
 /** Solo admite los campos editables; autor, slug y publicación se deciden en servidor. */
-function articulos_validar(array $entrada)
+function articulos_validar(array $entrada, $requiereContenido = true)
 {
     $datos = [];
     $errores = [];
     $reglas = [
         'titulo' => ['Título', ARTICULOS_TITULO_MAX, true],
         'resumen' => ['Resumen', ARTICULOS_RESUMEN_MAX, false],
-        'contenido_md' => ['Contenido', ARTICULOS_CONTENIDO_MAX, true],
+        'contenido_md' => ['Contenido', ARTICULOS_CONTENIDO_MAX, $requiereContenido],
     ];
 
     foreach ($reglas as $campo => $regla) {

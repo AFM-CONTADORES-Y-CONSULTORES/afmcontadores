@@ -1,0 +1,34 @@
+<?php
+require __DIR__ . '/soporte.php';
+require dirname(__DIR__, 2) . '/app/articulos/servicio.php';
+$pdo = base_prueba();
+$directorio = sys_get_temp_dir() . '/afm-imagenes-' . bin2hex(random_bytes(4));
+$entrada = ['titulo' => 'Borrador', 'contenido_md' => '', 'accion' => 'borrador'];
+$r = articulos_guardar($pdo, $entrada, [], 1, $directorio);
+comprobar(!$r['errores'] && !$r['publicado'], 'No guardó borrador sin contenido.');
+$id = $r['id'];
+$r = articulos_guardar($pdo, array_merge($entrada, ['accion' => 'publicar']), [], 1, $directorio, $id);
+comprobar(isset($r['errores']['contenido_md'], $r['errores']['imagen']), 'Publicó sin contenido o imagen.');
+comprobar(articulos_obtener_por_id($pdo, $id)['publicado'] == 0, 'Validación alteró estado.');
+$r = articulos_guardar($pdo, array_merge($entrada, ['contenido_md' => '**Texto**', 'titulo' => '']), [], 1, $directorio, $id);
+comprobar(isset($r['errores']['titulo']) && $r['datos']['contenido_md'] === '**Texto**', 'No conservó texto.');
+comprobar(articulos_obtener_por_id($pdo, $id)['titulo'] === 'Borrador', 'Error guardó cambios.');
+try {
+    articulos_guardar($pdo, $entrada, [], 1, $directorio, 999);
+    throw new RuntimeException('Editó ID inexistente.');
+} catch (OutOfBoundsException $e) {}
+$nombre = str_repeat('a', 32) . '.png';
+mkdir($directorio);
+file_put_contents($directorio . '/' . $nombre, 'archivo de prueba');
+$datos = datos_prueba('Con imagen');
+$datos['imagen'] = '/uploads/articulos/' . $nombre;
+$id = articulos_insertar($pdo, $datos);
+articulos_imagen_limpiar($pdo, $datos['imagen'], $directorio);
+comprobar(is_file($directorio . '/' . $nombre), 'Borró imagen referenciada.');
+articulos_eliminar($pdo, $id);
+articulos_imagen_limpiar($pdo, $datos['imagen'], $directorio);
+comprobar(!is_file($directorio . '/' . $nombre), 'No limpió imagen sin referencias.');
+rmdir($directorio);
+$html = articulos_renderizar('![X](data:image/png;base64,aaaa) ![Y](http://example.test/x.png)');
+comprobar(strpos($html, '<img') === false, 'Emitió imágenes no permitidas.');
+echo "OK: borradores, validación sin escrituras, IDs ausentes, imágenes y limpieza\n";

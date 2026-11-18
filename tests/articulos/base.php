@@ -28,9 +28,9 @@ $pruebas['slugs legibles y títulos repetidos'] = function () {
     comprobar(articulos_obtener_por_id($pdo, $uno)['slug'] !== articulos_obtener_por_id($pdo, $dos)['slug'], 'Slug duplicado.');
 };
 $pruebas['Markdown conserva formato y bloquea HTML y protocolos peligrosos'] = function () {
-    $html = articulos_renderizar("## Encabezado\n\n**Texto** y [SAT](https://www.sat.gob.mx)\n\n![Imagen](/uploads/prueba.png)\n\n<script>alert(1)</script>\n\n[Enlace](javascript:alert%281%29)");
+    $html = articulos_renderizar("## Encabezado\n\n**Texto** y [SAT](https://www.sat.gob.mx)\n\n![Imagen](/uploads/articulos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png)\n\n<script>alert(1)</script>\n\n[Enlace](javascript:alert%281%29)");
     comprobar(strpos($html, '<h2>Encabezado</h2>') !== false && strpos($html, '<strong>Texto</strong>') !== false, 'Se perdió el formato.');
-    comprobar(strpos($html, 'src="/uploads/prueba.png"') !== false, 'Se perdió la imagen.');
+    comprobar(strpos($html, 'src="/uploads/articulos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"') !== false, 'Se perdió la imagen.');
     comprobar(strpos($html, '<script>') === false && strpos($html, 'href="javascript:') === false, 'Se emitió contenido ejecutable.');
     comprobar(articulos_minutos_lectura(str_repeat('<p>palabra</p>', 400)) === 2, 'Lectura incorrecta entre párrafos.');
     comprobar(articulos_minutos_lectura('') === 1, 'El mínimo de lectura es un minuto.');
