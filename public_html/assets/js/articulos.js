@@ -18,10 +18,12 @@ if (imagenArticulo) {
         previa.src = urlTemporal;
         previa.hidden = false;
         quitar.value = '0';
+        document.querySelector('[data-nombre-imagen]').textContent = archivo.name;
     });
     document.querySelector('[data-quitar-imagen]').addEventListener('click', () => {
         imagenArticulo.value = '';
         quitar.value = '1';
+        document.querySelector('[data-nombre-imagen]').textContent = '';
         previa.hidden = true;
         previa.removeAttribute('src');
         if (urlTemporal) URL.revokeObjectURL(urlTemporal);

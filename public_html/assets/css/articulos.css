@@ -142,3 +142,10 @@
 .art-boton-peligro { background: var(--art-error); }
 .art-boton-peligro:hover { background: #930e0e; }
 .art-dialogo p { overflow-wrap: anywhere; }
+.art-pagina h1, .art-detalle h1 { margin-top: 16px; }
+.art-tabla td:first-child { padding-right: 100px; }
+.art-subir { display: inline-flex !important; margin: 0 8px 0 0 !important; cursor: pointer; }
+.art-quitar-imagen { border: 0; background: transparent; padding: 8px; font: 13px var(--font-sans); color: var(--art-error); cursor: pointer; }
+.art-imagen-campo .art-ayuda { margin: 0 0 8px; }
+.art-imagen-campo:focus-within { outline: 2px solid var(--color-primario-normal); outline-offset: 2px; }
+.art-editor .ql-toolbar.ql-snow { padding: 8px 16px; }

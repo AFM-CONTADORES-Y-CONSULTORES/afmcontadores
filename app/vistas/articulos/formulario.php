@@ -26,8 +26,10 @@
                 <img data-imagen-previa src="<?= h($valores['imagen'] && !$quitarImagen ? $valores['imagen'] : '') ?>" alt="Vista previa de la imagen destacada" <?= !$valores['imagen'] || $quitarImagen ? 'hidden' : '' ?>>
                 <div>
                     <p class="art-ayuda">JPG, PNG o WebP. Máximo 5 MB y 4096 × 4096 px. Recomendado: 1200 × 630 px.</p>
-                    <input type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp" aria-describedby="imagen-error" <?= isset($errores['imagen']) ? 'aria-invalid="true"' : '' ?>>
-                    <button class="art-boton art-boton-suave" type="button" data-quitar-imagen>Eliminar imagen</button>
+                    <label class="art-boton art-boton-suave art-subir" for="imagen"><?= articulos_icono('subir') ?> Subir imagen</label>
+                    <span class="art-ayuda" data-nombre-imagen></span>
+                    <input class="art-solo-lector" type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp" aria-describedby="imagen-error" <?= isset($errores['imagen']) ? 'aria-invalid="true"' : '' ?>>
+                    <button class="art-quitar-imagen" type="button" data-quitar-imagen>Eliminar</button>
                     <input type="hidden" name="quitar_imagen" value="<?= $quitarImagen ? '1' : '0' ?>">
                 </div>
             </div>
@@ -40,10 +42,10 @@
                 <div id="art-editor-barra" aria-label="Formato del contenido">
                     <button class="ql-bold" type="button" aria-label="Negrita"><?= articulos_icono('negrita') ?></button>
                     <button class="ql-italic" type="button" aria-label="Cursiva"><?= articulos_icono('cursiva') ?></button>
-                    <button class="ql-header" value="2" type="button" aria-label="Encabezado nivel 2"><?= articulos_icono('encabezado') ?></button>
+                    <button class="ql-header" value="2" type="button" aria-label="Encabezado nivel 2">H2</button>
                     <button class="ql-list" value="bullet" type="button" aria-label="Lista"><?= articulos_icono('lista') ?></button>
                     <button class="ql-blockquote" type="button" aria-label="Cita"><?= articulos_icono('cita') ?></button>
-                    <button class="ql-link" type="button" aria-label="Enlace"></button>
+                    <button class="ql-link" type="button" aria-label="Enlace"><?= articulos_icono('enlace') ?></button>
                     <button type="button" data-insertar-imagen aria-label="Insertar imagen mediante URL"><?= articulos_icono('subir') ?></button>
                 </div>
                 <div data-editor></div>
