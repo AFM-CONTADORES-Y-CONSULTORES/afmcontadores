@@ -121,7 +121,7 @@ function db()
 }
 
 // ---------- vistas ----------
-function cabecera($titulo, $descripcion = '', $noindex = false)
+function cabecera($titulo, $descripcion = '', $noindex = false, array $recursos = [])
 {
     if ($noindex && !headers_sent()) {
         header('X-Robots-Tag: noindex, nofollow');

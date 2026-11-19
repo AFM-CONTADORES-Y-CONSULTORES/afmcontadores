@@ -1,0 +1,21 @@
+<?php
+require __DIR__ . '/soporte.php';
+require dirname(__DIR__, 2) . '/app/migraciones/articulos-publicado-en.php';
+$pdo = base_prueba();
+$pdo->exec('DROP TRIGGER trg_articulos_actualizado');
+$pdo->exec('DROP TABLE articulos');
+$pdo->exec("CREATE TABLE articulos (articulo_id INTEGER PRIMARY KEY, publicado INTEGER, creado_en TEXT)");
+$pdo->exec("INSERT INTO articulos VALUES (1, 1, '2026-01-01 00:00:00'), (2, 0, '2026-01-02 00:00:00')");
+migrar_fecha_publicacion($pdo);
+migrar_fecha_publicacion($pdo);
+$filas = $pdo->query('SELECT publicado_en FROM articulos ORDER BY articulo_id')->fetchAll(PDO::FETCH_COLUMN);
+comprobar($filas === ['2026-01-01 00:00:00', null], 'Migración o repetición incorrecta.');
+$pdo = base_prueba();
+$id = articulos_insertar($pdo, datos_prueba('Borrador', 0));
+comprobar(articulos_obtener_por_id($pdo, $id)['publicado_en'] === null, 'Borrador con fecha pública.');
+articulos_publicar($pdo, $id);
+$fecha = articulos_obtener_por_id($pdo, $id)['publicado_en'];
+comprobar($fecha !== null && !articulos_publicar($pdo, $id), 'Publicación repetida.');
+articulos_actualizar($pdo, $id, datos_prueba('Editado'));
+comprobar(articulos_obtener_por_id($pdo, $id)['publicado_en'] === $fecha, 'Edición cambia fecha.');
+echo "OK: migración idempotente y primera publicación\n";

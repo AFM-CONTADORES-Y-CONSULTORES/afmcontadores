@@ -20,6 +20,53 @@ docker compose exec -u www-data web php tools/instalar-cli.php 'María García' 
 
 Panel: http://localhost:8080/admin/login.php
 
+## Artículos
+
+Desde el panel, entrar en **Gestión de artículos** para crear, consultar, editar
+y eliminar publicaciones. El listado permite buscar, ordenar y consultar diez
+artículos por página, separados en publicados y borradores.
+
+- El título es obligatorio, con máximo de 180 caracteres; el resumen es opcional,
+  con máximo de 500. El contenido admite hasta 100 000 caracteres.
+- Para publicar se requiere contenido con texto e imagen destacada. Se admiten
+  JPEG, PNG y WebP de hasta 5 MB y 4096 × 4096 px. Un borrador puede guardarse con
+  título, sin contenido o imagen.
+- El editor conserva Markdown como fuente y el servidor genera HTML seguro.
+  Las imágenes interiores se insertan mediante URL HTTPS o una ruta del módulo.
+- La edición conserva autor, slug, estado y fecha de primera publicación. La
+  eliminación es permanente y requiere confirmación.
+- Los artículos publicados aparecen en `/#novedades`; el detalle usa
+  `/articulo.php?slug=...`. Los borradores solo tienen vista previa con sesión.
+  La imagen destacada aparece en las tarjetas de Novedades y en la miniatura del
+  formulario; no se añade al detalle público ni a la vista previa administrativa.
+- Crear, editar y vista previa permiten volver a gestión conservando los filtros
+  del listado. El detalle público mantiene el regreso a la página principal.
+
+### Actualizar una base existente
+
+La columna `publicado_en` distingue creación y primera publicación. Con Docker
+activo y las imágenes locales disponibles, arrancar sin reconstruir:
+
+```bash
+docker compose up -d --no-build --pull never
+docker compose exec -T --user www-data web php tools/migrar-articulos.php
+```
+
+Ejecutar la migración sin escrituras simultáneas y antes de consultar el módulo
+con una base anterior. El comando crea un respaldo junto a la base, muestra su
+ruta y aplica la migración idempotente. No ejecutar el instalador sobre una base
+existente ni reemplazar `config.php`.
+
+En hosting, ejecutar el mismo script mediante PHP CLI desde la raíz del sitio,
+con el usuario que puede escribir la base y sin escrituras simultáneas. Si se
+copia temporalmente `tools/migrar-articulos.php`, conservar su ubicación privada
+fuera de `public_html` y retirarlo después. Mantener el respaldo fuera del acceso
+web y verificar permisos de escritura en la base y `public_html/uploads`.
+
+Ver [pruebas de artículos](tests/articulos/README.md) para los comandos locales,
+los 16 criterios de aceptación y la revisión visual. Las pruebas no requieren
+instalar dependencias de navegador ni crear otra imagen Docker.
+
 ## Revisar compatibilidad con PHP 7.4
 
 ```bash

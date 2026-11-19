@@ -11,6 +11,12 @@
     <?php if ($noindex): ?>
     <meta name="robots" content="noindex, nofollow"><?php endif; ?>
     <link rel="stylesheet" href="/assets/css/style.css?v=20261113-isr3">
+    <?php foreach (isset($recursos['css']) ? $recursos['css'] : [] as $hoja): ?>
+    <link rel="stylesheet" href="<?= h($hoja) ?>">
+    <?php endforeach; ?>
+    <?php foreach (isset($recursos['js']) ? $recursos['js'] : [] as $script): ?>
+    <script src="<?= h($script) ?>" defer></script>
+    <?php endforeach; ?>
 </head>
 
 <body>
