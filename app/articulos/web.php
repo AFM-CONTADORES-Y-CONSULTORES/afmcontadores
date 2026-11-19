@@ -5,7 +5,10 @@ require_once __DIR__ . '/contenido.php';
 
 function articulos_recursos($editor = false)
 {
-    $recursos = ['css' => ['/assets/css/articulos.css?v=1'], 'js' => ['/assets/js/articulos.js?v=1']];
+    $recursos = [
+        'css' => ['/assets/fonts/articulos.css', '/assets/css/articulos.css?v=4'],
+        'js' => ['/assets/js/articulos.js?v=1'],
+    ];
     if ($editor) {
         array_unshift($recursos['css'], '/assets/vendor/quill/quill.snow.css');
         $recursos['js'] = array_merge([
@@ -48,23 +51,23 @@ function articulos_icono($nombre)
     return '<img class="art-icono" src="/assets/img/articulos/' . h($nombre) . '.svg" alt="">';
 }
 
-function articulos_confirmar_post()
+function articulos_confirmar_post(array $contexto = [])
 {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: POST');
-        articulos_error_http(405, 'Esta operación requiere enviar el formulario.');
+        articulos_error_http(405, 'Esta operación requiere enviar el formulario.', $contexto);
     }
-    if (!csrf_valido()) {
-        articulos_error_http(403, 'La sesión caducó. Regresa al formulario y vuelve a intentarlo.');
+    if (!is_string($_POST['csrf'] ?? null) || !csrf_valido()) {
+        articulos_error_http(403, 'La sesión caducó. Regresa al formulario y vuelve a intentarlo.', $contexto);
     }
 }
 
-function articulos_error_http($codigo, $mensaje)
+function articulos_error_http($codigo, $mensaje, array $contexto = [])
 {
     http_response_code($codigo);
     cabecera('Artículos', '', true, articulos_recursos());
     echo '<section class="art-pagina"><h1>Artículos</h1><p role="alert">' . h($mensaje)
-        . '</p><a href="/admin/articulos/">Volver a Gestión de artículos</a></section>';
+        . '</p><a href="' . h(articulos_url_gestion($contexto)) . '">Volver a gestión</a></section>';
     pie();
     exit;
 }

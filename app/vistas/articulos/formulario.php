@@ -1,5 +1,5 @@
 <section class="art-pagina">
-    <a class="art-volver" href="/"><?= articulos_icono('volver') ?> Página principal</a>
+    <a class="art-volver" href="<?= h(articulos_url_gestion($contexto)) ?>"><?= articulos_icono('volver') ?> Volver a gestión</a>
     <h1><?= h($tituloPagina) ?></h1>
     <form class="art-formulario" method="post" enctype="multipart/form-data" novalidate data-articulo-formulario>
         <?= csrf_campo() ?>

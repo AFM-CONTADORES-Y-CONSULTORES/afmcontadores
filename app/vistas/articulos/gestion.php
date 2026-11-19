@@ -1,8 +1,8 @@
 <section class="art-pagina">
-    <a class="art-volver" href="/"><?= articulos_icono('volver') ?> Página principal</a>
+    <a class="art-volver" href="/admin/"><?= articulos_icono('volver') ?> Volver al panel</a>
     <div class="art-encabezado">
         <h1>Gestión de artículos</h1>
-        <a class="art-boton" href="/admin/articulos/crear.php"><?= articulos_icono('crear') ?> Crear artículo</a>
+        <a class="art-boton" href="/admin/articulos/crear.php?<?= h(http_build_query($contexto)) ?>"><?= articulos_icono('crear') ?> Crear artículo</a>
     </div>
     <?php if ($mensaje !== ''): ?><p class="art-aviso" role="status"><?= h($mensaje) ?></p><?php endif; ?>
     <div class="art-filtros">
@@ -43,7 +43,7 @@
                     <td><span>Modificado</span><br><time datetime="<?= h(str_replace(' ', 'T', $articulo['actualizado_en']) . 'Z') ?>"><?= h(fecha_es($articulo['actualizado_en'])) ?></time></td>
                     <td><div class="art-acciones-fila">
                         <a class="art-accion" href="/admin/articulos/editar.php?<?= h(http_build_query(array_merge($contexto, ['id' => $articulo['articulo_id']]))) ?>" aria-label="Editar <?= h($articulo['titulo']) ?>"><?= articulos_icono('editar') ?></a>
-                        <a class="art-accion" href="/admin/articulos/vista-previa.php?id=<?= $articulo['articulo_id'] ?>" aria-label="Vista previa de <?= h($articulo['titulo']) ?>"><?= articulos_icono('ver') ?></a>
+                        <a class="art-accion" href="/admin/articulos/vista-previa.php?<?= h(http_build_query(array_merge($contexto, ['id' => $articulo['articulo_id']]))) ?>" aria-label="Vista previa de <?= h($articulo['titulo']) ?>"><?= articulos_icono('ver') ?></a>
                         <button class="art-accion" type="button" data-eliminar-id="<?= $articulo['articulo_id'] ?>" data-eliminar-titulo="<?= h($articulo['titulo']) ?>" aria-label="Eliminar <?= h($articulo['titulo']) ?>"><?= articulos_icono('eliminar') ?></button>
                     </div></td>
                 </tr>
