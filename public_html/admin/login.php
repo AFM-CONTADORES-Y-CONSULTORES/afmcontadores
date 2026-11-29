@@ -2,7 +2,7 @@
 require dirname(__DIR__, 2) . '/app/bootstrap.php';
 
 if (usuario_actual()) {
-    redirigir('/admin/');
+    redirigir('/');
 }
 
 $error = '';
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (string)(isset($_POST['password']) ? $_POST['password'] : '')
         );
         if ($r === 'ok') {
-            redirigir('/admin/');
+            redirigir('/');
         }
         $error = ($r === 'bloqueado')
             ? 'Demasiados intentos. Espera 15 minutos.'

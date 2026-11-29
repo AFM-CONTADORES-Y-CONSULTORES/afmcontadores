@@ -25,7 +25,7 @@
             <div class="art-imagen-campo">
                 <img data-imagen-previa src="<?= h($valores['imagen'] && !$quitarImagen ? $valores['imagen'] : '') ?>" alt="Vista previa de la imagen destacada" <?= !$valores['imagen'] || $quitarImagen ? 'hidden' : '' ?>>
                 <div>
-                    <p class="art-ayuda">JPG, PNG o WebP. Máximo 5 MB y 4096 × 4096 px. Recomendado: 1200 × 630 px.</p>
+                    <p class="art-ayuda">JPG, PNG o WebP. Máximo 3.5 MB y 2560 × 2560 px. Recomendado: 1200 × 630 px.</p>
                     <label class="art-boton art-boton-suave art-subir" for="imagen"><?= articulos_icono('subir') ?> Subir imagen</label>
                     <span class="art-ayuda" data-nombre-imagen></span>
                     <input class="art-solo-lector" type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp" aria-describedby="imagen-error" <?= isset($errores['imagen']) ? 'aria-invalid="true"' : '' ?>>

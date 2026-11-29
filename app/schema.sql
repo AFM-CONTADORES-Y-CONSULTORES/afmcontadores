@@ -45,3 +45,11 @@ CREATE TABLE IF NOT EXISTS login_intentos (
 );
 
 CREATE INDEX IF NOT EXISTS idx_login_intentos_ip ON login_intentos (ip, hora);
+
+CREATE TABLE IF NOT EXISTS contacto_intentos (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  ip      TEXT NOT NULL,
+  hora    INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_contacto_intentos_ip ON contacto_intentos (ip, hora);

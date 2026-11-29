@@ -29,7 +29,7 @@ artículos por página, separados en publicados y borradores.
 - El título es obligatorio, con máximo de 180 caracteres; el resumen es opcional,
   con máximo de 500. El contenido admite hasta 100 000 caracteres.
 - Para publicar se requiere contenido con texto e imagen destacada. Se admiten
-  JPEG, PNG y WebP de hasta 5 MB y 4096 × 4096 px. Un borrador puede guardarse con
+  JPEG, PNG y WebP de hasta 3.5 MB y 2560 × 2560 px. Un borrador puede guardarse con
   título, sin contenido o imagen.
 - El editor conserva Markdown como fuente y el servidor genera HTML seguro.
   Las imágenes interiores se insertan mediante URL HTTPS o una ruta del módulo.

@@ -143,7 +143,38 @@ function no_encontrado()
     exit;
 }
 
-// ---------- correo ----------
+// ---------- correo y anti-spam de contacto ----------
+const CONTACTO_MAX_ENVIOS  = 5;
+const CONTACTO_VENTANA_SEG = 3600;
+
+function contacto_asegurar_tabla(PDO $pdo)
+{
+    static $listo = false;
+    if ($listo) {
+        return;
+    }
+    $pdo->exec('CREATE TABLE IF NOT EXISTS contacto_intentos (id INTEGER PRIMARY KEY AUTOINCREMENT, ip TEXT NOT NULL, hora INTEGER NOT NULL)');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS idx_contacto_intentos_ip ON contacto_intentos (ip, hora)');
+    $listo = true;
+}
+
+function contacto_bloqueado()
+{
+    $pdo = db();
+    contacto_asegurar_tabla($pdo);
+    $st = $pdo->prepare('SELECT COUNT(*) FROM contacto_intentos WHERE ip = ? AND hora > ?');
+    $st->execute([ip_cliente(), time() - CONTACTO_VENTANA_SEG]);
+    return (int)$st->fetchColumn() >= CONTACTO_MAX_ENVIOS;
+}
+
+function contacto_registrar_envio()
+{
+    $pdo = db();
+    contacto_asegurar_tabla($pdo);
+    $pdo->prepare('DELETE FROM contacto_intentos WHERE hora < ?')->execute([time() - 86400]);
+    $pdo->prepare('INSERT INTO contacto_intentos (ip, hora) VALUES (?, ?)')->execute([ip_cliente(), time()]);
+}
+
 function enviar_correo_contacto(array $datos)
 {
     $mail = new \PHPMailer\PHPMailer\PHPMailer(true);

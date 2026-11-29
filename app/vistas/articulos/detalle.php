@@ -13,7 +13,9 @@
     </div>
     <div class="art-detalle-columnas">
         <div class="art-contenido">
-            <?= articulos_renderizar($articulo['contenido_md']) ?>
+            <?= ($articulo['contenido_html'] !== '' || $articulo['contenido_md'] === '')
+                ? $articulo['contenido_html']
+                : articulos_renderizar($articulo['contenido_md']) ?>
         </div>
         <?php if ($relacionadas): ?>
         <aside class="art-relacionadas" aria-labelledby="relacionadas-titulo">

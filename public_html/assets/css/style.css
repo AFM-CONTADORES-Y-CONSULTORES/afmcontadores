@@ -145,12 +145,18 @@ main.contenedor {
 }
 
 .site-header .contenedor {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
   min-height: var(--header-height);
   padding-block: 0;
+}
+
+.site-logo {
+  grid-column: 1;
+  justify-self: start;
+  flex-shrink: 0;
 }
 
 .menu-toggle,
@@ -159,8 +165,46 @@ main.contenedor {
 }
 
 .site-header nav {
+  grid-column: 2;
+  justify-self: center;
   display: flex;
   align-self: stretch;
+}
+
+.header-acciones {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-perfil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-secundario-light-active);
+  background: var(--color-primario-light);
+  color: var(--color-primario-normal);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.header-perfil:hover {
+  background: var(--color-primario-normal);
+  border-color: var(--color-primario-normal);
+  color: var(--color-fondo-light);
+}
+
+.header-perfil:focus-visible {
+  outline: 2px solid var(--color-primario-normal);
+  outline-offset: 2px;
 }
 
 nav a {
@@ -169,6 +213,7 @@ nav a {
   align-items: center;
   justify-content: center;
   padding-inline: 1rem;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--color-texto-normal);
 }
@@ -189,7 +234,30 @@ nav a:hover {
   color: var(--color-texto-light);
 }
 
+@media (max-width: 1080px) {
+  .site-header .contenedor {
+    gap: 1rem;
+  }
+
+  .site-logo img {
+    max-width: 120px;
+    height: auto;
+  }
+
+  nav a {
+    padding-inline: 0.65rem;
+    font-size: 0.9375rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .site-header .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
   .menu-btn {
     display: flex;
     flex-direction: column;
@@ -213,15 +281,15 @@ nav a:hover {
       opacity 0.25s ease;
   }
 
-  .menu-toggle:checked + .menu-btn span:nth-child(1) {
+  .menu-toggle:checked ~ .header-acciones .menu-btn span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }
 
-  .menu-toggle:checked + .menu-btn span:nth-child(2) {
+  .menu-toggle:checked ~ .header-acciones .menu-btn span:nth-child(2) {
     opacity: 0;
   }
 
-  .menu-toggle:checked + .menu-btn span:nth-child(3) {
+  .menu-toggle:checked ~ .header-acciones .menu-btn span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
   }
 
@@ -852,6 +920,16 @@ nav a:hover {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.campo-verificacion {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .form-fila {
