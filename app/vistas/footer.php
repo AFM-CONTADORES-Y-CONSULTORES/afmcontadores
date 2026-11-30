@@ -24,16 +24,17 @@
                 </ul>
             </div>
 
+            <?php $contactoFooter = sitio_contacto(); ?>
             <div class="footer-columna">
                 <h4>Canales de Atención</h4>
                 <ul class="footer-lista-canales">
                     <li>
                         <img src="/assets/img/icon-footer-phone.svg" alt="" width="14" height="14">
-                        <a href="tel:+529212552550">Tel: 921 255 2550</a>
+                        <a href="<?= h($contactoFooter['telefono_href']) ?>">Tel: <?= h($contactoFooter['telefono_local']) ?></a>
                     </li>
                     <li>
                         <img src="/assets/img/icon-footer-mail.svg" alt="" width="15" height="12">
-                        <a href="mailto:contacto@afmcontadores.com">contacto@afmcontadores.com</a>
+                        <a href="mailto:<?= h($contactoFooter['correo']) ?>"><?= h($contactoFooter['correo']) ?></a>
                     </li>
                     <li>
                         <img src="/assets/img/icon-footer-location.svg" alt="" width="12" height="15">
@@ -54,7 +55,7 @@
                         aria-label="Instagram">
                         <img src="/assets/img/icon-footer-instagram.svg" alt="" width="15" height="14">
                     </a>
-                    <a href="https://wa.me/529212552550" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <a href="<?= h($contactoFooter['whatsapp_href']) ?>" target="_blank" rel="noopener" aria-label="WhatsApp">
                         <img src="/assets/img/icon-footer-whatsapp.svg" alt="" width="15" height="15">
                     </a>
                 </div>

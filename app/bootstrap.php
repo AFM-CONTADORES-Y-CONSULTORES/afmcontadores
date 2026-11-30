@@ -228,3 +228,4 @@ function enviar_correo_contacto(array $datos)
 }
 
 require APP_PATH . '/auth.php';
+require APP_PATH . '/configuracion.php';
