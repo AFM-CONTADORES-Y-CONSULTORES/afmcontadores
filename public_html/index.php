@@ -288,10 +288,7 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
     <div class="isr-contenido">
 
         <!-- Formulario -->
-        <section
-            class="isr-formulario"
-            aria-labelledby="isr-datos"
-        >
+        <section class="isr-formulario" aria-labelledby="isr-datos">
 
             <h2 id="isr-datos">
                 Datos de tu ingreso
@@ -303,15 +300,12 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
             </p>
 
             <?php if ($errorIsr !== ''): ?>
-                <p class="isr-alerta" role="alert">
-                    <?= h($errorIsr) ?>
-                </p>
+            <p class="isr-alerta" role="alert">
+                <?= h($errorIsr) ?>
+            </p>
             <?php endif; ?>
 
-            <form
-                method="post"
-                action="/#calculadora-isr"
-            >
+            <form method="post" action="/#calculadora-isr">
 
                 <?= csrf_campo() ?>
                 <input type="hidden" name="formulario" value="isr">
@@ -325,17 +319,8 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
 
                     <div class="isr-monto">
                         <span class="isr-simbolo" aria-hidden="true">$</span>
-                        <input
-                            type="number"
-                            id="ingreso"
-                            name="ingreso"
-                            min="0.01"
-                            max="999999999.99"
-                            step="0.01"
-                            placeholder="0.00"
-                            value="<?= h($ingresoIsr) ?>"
-                            required
-                        >
+                        <input type="number" id="ingreso" name="ingreso" min="0.01" max="999999999.99" step="0.01"
+                            placeholder="0.00" value="<?= h($ingresoIsr) ?>" required>
                     </div>
 
                     <small>
@@ -352,20 +337,13 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
                         <span class="isr-requerido">*</span>
                     </label>
 
-                    <select
-                        id="periodicidad"
-                        name="periodicidad"
-                        required
-                    >
+                    <select id="periodicidad" name="periodicidad" required>
 
                         <?php foreach ($periodosIsr as $clave => $nombre): ?>
 
-                            <option
-                                value="<?= h($clave) ?>"
-                                <?= $periodicidadIsr === $clave ? 'selected' : '' ?>
-                            >
-                                <?= h($nombre) ?>
-                            </option>
+                        <option value="<?= h($clave) ?>" <?= $periodicidadIsr === $clave ? 'selected' : '' ?>>
+                            <?= h($nombre) ?>
+                        </option>
 
                         <?php endforeach; ?>
 
@@ -374,10 +352,7 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
                 </div>
 
                 <!-- Botón original de AFM -->
-                <button
-                    type="submit"
-                    class="btn-enviar"
-                >
+                <button type="submit" class="btn-enviar">
                     Calcular ISR
                 </button>
 
@@ -385,19 +360,13 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
         </section>
 
         <!-- Resultados -->
-        <section
-            class="isr-resultados"
-            aria-labelledby="isr-resultado-titulo"
-        >
+        <section class="isr-resultados" aria-labelledby="isr-resultado-titulo">
 
             <h2 id="isr-resultado-titulo">
                 Resultado de la estimación
             </h2>
 
-            <div
-                class="isr-resultado-principal"
-                aria-live="polite"
-            >
+            <div class="isr-resultado-principal" aria-live="polite">
 
                 <span>
                     ISR según tarifa, antes de subsidio
@@ -697,10 +666,10 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
 </section>
 
 <script>
-(function () {
+(function() {
     const ingreso = document.getElementById('ingreso');
     if (!ingreso) return;
-    ingreso.addEventListener('blur', function () {
+    ingreso.addEventListener('blur', function() {
         if (this.value.trim() === '') return;
         const numero = Number(this.value);
         if (Number.isFinite(numero) && numero >= 0 && numero <= 999999999.99) {

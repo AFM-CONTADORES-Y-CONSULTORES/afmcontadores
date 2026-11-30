@@ -162,78 +162,154 @@ if ($method === 'POST' && !isset($_POST['accion']) && !$yaInstalado && !$errors)
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Instalación</title>
-<style>
-body{margin:0;padding:1.5rem;background:#fff;color:#1c1c1c;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
-main{max-width:520px;margin:0 auto}
-h1{font-size:1.4rem;margin:0 0 1rem}
-label{display:block;margin:.9rem 0 .25rem;font-weight:600}
-input[type=text],input[type=email],input[type=password]{width:100%;box-sizing:border-box;padding:.55rem;border:1px solid #ddd;border-radius:6px;background:#f6f8fa;color:#1c1c1c;font:inherit}
-button{margin-top:1.2rem;padding:.6rem 1.1rem;border:0;border-radius:6px;background:#1c1c1c;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-.box{background:#f6f8fa;border:1px solid #ddd;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
-.err{border-color:#cf222e}.ok{border-color:#1a7f37}
-.err p,.ok p{margin:.2rem 0}
-small{color:#666}
-code{background:#f6f8fa;padding:.1rem .3rem;border-radius:4px}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Instalación</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 1.5rem;
+        background: #fff;
+        color: #1c1c1c;
+        font: 15px/1.5 system-ui, Segoe UI, Roboto, sans-serif
+    }
+
+    main {
+        max-width: 520px;
+        margin: 0 auto
+    }
+
+    h1 {
+        font-size: 1.4rem;
+        margin: 0 0 1rem
+    }
+
+    label {
+        display: block;
+        margin: .9rem 0 .25rem;
+        font-weight: 600
+    }
+
+    input[type=text],
+    input[type=email],
+    input[type=password] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: .55rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #f6f8fa;
+        color: #1c1c1c;
+        font: inherit
+    }
+
+    button {
+        margin-top: 1.2rem;
+        padding: .6rem 1.1rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1c1c1c;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer
+    }
+
+    .box {
+        background: #f6f8fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: .8rem 1rem;
+        margin: 1rem 0
+    }
+
+    .err {
+        border-color: #cf222e
+    }
+
+    .ok {
+        border-color: #1a7f37
+    }
+
+    .err p,
+    .ok p {
+        margin: .2rem 0
+    }
+
+    small {
+        color: #666
+    }
+
+    code {
+        background: #f6f8fa;
+        padding: .1rem .3rem;
+        border-radius: 4px
+    }
+    </style>
 </head>
+
 <body>
-<main>
-<h1>Instalación del sitio</h1>
+    <main>
+        <h1>Instalación del sitio</h1>
 
-<?php if ($errors): ?>
-<div class="box err">
-<?php foreach ($errors as $e): ?>
-  <p>✖ <?= h($e) ?></p>
-<?php endforeach; ?>
-</div>
-<?php endif; ?>
+        <?php if ($errors): ?>
+        <div class="box err">
+            <?php foreach ($errors as $e): ?>
+            <p>✖ <?= h($e) ?></p>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
 
-<?php if ($done): ?>
-<div class="box ok">
-  <p><strong>✔ Instalación completa.</strong></p>
-  <p>Base de datos: <code><?= h($dbFile) ?></code></p>
-  <p>Usuario administrador creado.</p>
-  <p>
-    <?php if ($deleted): ?>
-      El instalador se eliminó solo. Confirma por FTP que <code>instalar.php</code> ya no está en <code>public_html</code>.
-    <?php else: ?>
-      <strong>No se pudo eliminar el instalador automáticamente. Bórralo ahora por FTP.</strong>
-    <?php endif; ?>
-  </p>
-</div>
+        <?php if ($done): ?>
+        <div class="box ok">
+            <p><strong>✔ Instalación completa.</strong></p>
+            <p>Base de datos: <code><?= h($dbFile) ?></code></p>
+            <p>Usuario administrador creado.</p>
+            <p>
+                <?php if ($deleted): ?>
+                El instalador se eliminó solo. Confirma por FTP que <code>instalar.php</code> ya no está en
+                <code>public_html</code>.
+                <?php else: ?>
+                <strong>No se pudo eliminar el instalador automáticamente. Bórralo ahora por FTP.</strong>
+                <?php endif; ?>
+            </p>
+        </div>
 
-<?php elseif ($yaInstalado): ?>
-<div class="box err">
-  <p><strong>Ya existe un usuario en la base de datos.</strong> Este script no sobrescribe nada.</p>
-  <p>Bórralo ahora:</p>
-</div>
-<form method="post" action="?t=<?= h(urlencode($token)) ?>" onsubmit="return confirm('¿Eliminar instalar.php del servidor?')">
-  <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
-  <input type="hidden" name="accion" value="borrar">
-  <button type="submit">Borrar este archivo</button>
-</form>
+        <?php elseif ($yaInstalado): ?>
+        <div class="box err">
+            <p><strong>Ya existe un usuario en la base de datos.</strong> Este script no sobrescribe nada.</p>
+            <p>Bórralo ahora:</p>
+        </div>
+        <form method="post" action="?t=<?= h(urlencode($token)) ?>"
+            onsubmit="return confirm('¿Eliminar instalar.php del servidor?')">
+            <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
+            <input type="hidden" name="accion" value="borrar">
+            <button type="submit">Borrar este archivo</button>
+        </form>
 
-<?php elseif (!$errors || $method === 'POST'): ?>
-<p><small>Crea la base de datos y el usuario administrador. La contraseña se guarda cifrada y no se muestra después.</small></p>
-<form method="post" action="?t=<?= h(urlencode($token)) ?>" autocomplete="off">
-  <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
-  <label for="nombre">Nombre</label>
-  <input type="text" id="nombre" name="nombre" required maxlength="100" value="<?= h(isset($_POST['nombre']) ? $_POST['nombre'] : '') ?>">
-  <label for="correo">Correo</label>
-  <input type="email" id="correo" name="correo" required value="<?= h(isset($_POST['correo']) ? $_POST['correo'] : '') ?>">
-  <label for="pass1">Contraseña (mínimo 12 caracteres)</label>
-  <input type="password" id="pass1" name="pass1" required minlength="12">
-  <label for="pass2">Repite la contraseña</label>
-  <input type="password" id="pass2" name="pass2" required minlength="12">
-  <button type="submit">Instalar</button>
-</form>
-<?php endif; ?>
+        <?php elseif (!$errors || $method === 'POST'): ?>
+        <p><small>Crea la base de datos y el usuario administrador. La contraseña se guarda cifrada y no se muestra
+                después.</small></p>
+        <form method="post" action="?t=<?= h(urlencode($token)) ?>" autocomplete="off">
+            <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required maxlength="100"
+                value="<?= h(isset($_POST['nombre']) ? $_POST['nombre'] : '') ?>">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" required
+                value="<?= h(isset($_POST['correo']) ? $_POST['correo'] : '') ?>">
+            <label for="pass1">Contraseña (mínimo 12 caracteres)</label>
+            <input type="password" id="pass1" name="pass1" required minlength="12">
+            <label for="pass2">Repite la contraseña</label>
+            <input type="password" id="pass2" name="pass2" required minlength="12">
+            <button type="submit">Instalar</button>
+        </form>
+        <?php endif; ?>
 
-</main>
+    </main>
 </body>
+
 </html>

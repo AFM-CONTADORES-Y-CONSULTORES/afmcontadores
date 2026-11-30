@@ -437,57 +437,162 @@ $tq = urlencode($token);
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Diagnóstico del hosting</title>
-<style>
-:root{--bg:#fff;--fg:#1c1c1c;--mut:#666;--line:#ddd;--ok:#1a7f37;--warn:#9a6700;--fail:#cf222e;--card:#f6f8fa}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--ok:#3fb950;--warn:#d29922;--fail:#f85149;--card:#1b1e23}}
-body{margin:0;padding:1.5rem;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
-main{max-width:900px;margin:0 auto}
-h1{font-size:1.4rem;margin:0 0 .25rem}
-h2{font-size:1.05rem;margin:1.8rem 0 .5rem}
-.banner{background:var(--card);border:1px solid var(--fail);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
-.sum span{display:inline-block;margin-right:1rem;font-weight:600}
-.actions{margin-top:.5rem;display:flex;gap:1rem;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
-td{padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
-td.i{width:1.5rem;font-weight:700}
-td.l{white-space:nowrap;font-weight:600}
-td.d{color:var(--mut);word-break:break-word}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.fail{color:var(--fail)}.info{color:var(--mut)}
-a{color:inherit}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Diagnóstico del hosting</title>
+    <style>
+    :root {
+        --bg: #fff;
+        --fg: #1c1c1c;
+        --mut: #666;
+        --line: #ddd;
+        --ok: #1a7f37;
+        --warn: #9a6700;
+        --fail: #cf222e;
+        --card: #f6f8fa
+    }
+
+    @media (prefers-color-scheme:dark) {
+        :root {
+            --bg: #14161a;
+            --fg: #e6e6e6;
+            --mut: #9aa0a6;
+            --line: #2c3036;
+            --ok: #3fb950;
+            --warn: #d29922;
+            --fail: #f85149;
+            --card: #1b1e23
+        }
+    }
+
+    body {
+        margin: 0;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15px/1.5 system-ui, Segoe UI, Roboto, sans-serif
+    }
+
+    main {
+        max-width: 900px;
+        margin: 0 auto
+    }
+
+    h1 {
+        font-size: 1.4rem;
+        margin: 0 0 .25rem
+    }
+
+    h2 {
+        font-size: 1.05rem;
+        margin: 1.8rem 0 .5rem
+    }
+
+    .banner {
+        background: var(--card);
+        border: 1px solid var(--fail);
+        border-radius: 8px;
+        padding: .8rem 1rem;
+        margin: 1rem 0
+    }
+
+    .sum span {
+        display: inline-block;
+        margin-right: 1rem;
+        font-weight: 600
+    }
+
+    .actions {
+        margin-top: .5rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto
+    }
+
+    td {
+        padding: .45rem .6rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top
+    }
+
+    td.i {
+        width: 1.5rem;
+        font-weight: 700
+    }
+
+    td.l {
+        white-space: nowrap;
+        font-weight: 600
+    }
+
+    td.d {
+        color: var(--mut);
+        word-break: break-word
+    }
+
+    .ok {
+        color: var(--ok)
+    }
+
+    .warn {
+        color: var(--warn)
+    }
+
+    .fail {
+        color: var(--fail)
+    }
+
+    .info {
+        color: var(--mut)
+    }
+
+    a {
+        color: inherit
+    }
+    </style>
 </head>
+
 <body>
-<main>
-<h1>Diagnóstico del hosting</h1>
-<div class="sum">
-  <span class="ok">✔ <?= $count['ok'] ?> correctas</span>
-  <span class="warn">▲ <?= $count['warn'] ?> avisos</span>
-  <span class="fail">✖ <?= $count['fail'] ?> fallos</span>
-</div>
-<div class="banner">
-  <strong>Borra este archivo al terminar.</strong> Muestra información interna del servidor.
-  <div class="actions">
-    <a href="?t=<?= h($tq) ?>&amp;enviar=1" onclick="return confirm('¿Enviar un correo real de prueba a <?= h(MAIL_TO) ?>?')">Probar envío real de correo (&amp;enviar=1)</a>
-    <a href="?t=<?= h($tq) ?>&amp;borrar=1" onclick="return confirm('¿Eliminar check.php del servidor?')">Borrar este archivo ahora</a>
-  </div>
-</div>
-<?php foreach ($R as $group => $rows): ?>
-<h2><?= h($group) ?></h2>
-<table>
-<?php foreach ($rows as $row): ?>
-  <tr>
-    <td class="i <?= h($row[0]) ?>"><?= $icons[$row[0]] ?></td>
-    <td class="l"><?= h($row[1]) ?></td>
-    <td class="d"><?= h($row[2]) ?></td>
-  </tr>
-<?php endforeach; ?>
-</table>
-<?php endforeach; ?>
-</main>
+    <main>
+        <h1>Diagnóstico del hosting</h1>
+        <div class="sum">
+            <span class="ok">✔ <?= $count['ok'] ?> correctas</span>
+            <span class="warn">▲ <?= $count['warn'] ?> avisos</span>
+            <span class="fail">✖ <?= $count['fail'] ?> fallos</span>
+        </div>
+        <div class="banner">
+            <strong>Borra este archivo al terminar.</strong> Muestra información interna del servidor.
+            <div class="actions">
+                <a href="?t=<?= h($tq) ?>&amp;enviar=1"
+                    onclick="return confirm('¿Enviar un correo real de prueba a <?= h(MAIL_TO) ?>?')">Probar envío real
+                    de correo (&amp;enviar=1)</a>
+                <a href="?t=<?= h($tq) ?>&amp;borrar=1"
+                    onclick="return confirm('¿Eliminar check.php del servidor?')">Borrar este archivo ahora</a>
+            </div>
+        </div>
+        <?php foreach ($R as $group => $rows): ?>
+        <h2><?= h($group) ?></h2>
+        <table>
+            <?php foreach ($rows as $row): ?>
+            <tr>
+                <td class="i <?= h($row[0]) ?>"><?= $icons[$row[0]] ?></td>
+                <td class="l"><?= h($row[1]) ?></td>
+                <td class="d"><?= h($row[2]) ?></td>
+            </tr>
+            <?php endforeach; ?>
+        </table>
+        <?php endforeach; ?>
+    </main>
 </body>
+
 </html>
