@@ -547,15 +547,16 @@ cabecera('Inicio', 'Consultoría contable y fiscal');
                 </div>
             </div>
 
+            <?php $contactoSitio = sitio_contacto(); ?>
             <div class="contacto-card">
                 <span class="contacto-icono">
                     <img src="/assets/img/icon-phone.svg" alt="" width="18" height="18">
                 </span>
                 <div class="contacto-datos">
                     <h4>Teléfono &amp; WhatsApp</h4>
-                    <p><a href="tel:+529212552550">Teléfono: 921 255 2550</a></p>
-                    <p><a href="https://wa.me/529212552550" target="_blank" rel="noopener"
-                            class="contacto-destacado">WhatsApp Oficial: +52 921 255 2550</a></p>
+                    <p><a href="<?= h($contactoSitio['telefono_href']) ?>">Teléfono: <?= h($contactoSitio['telefono_local']) ?></a></p>
+                    <p><a href="<?= h($contactoSitio['whatsapp_href']) ?>" target="_blank" rel="noopener"
+                            class="contacto-destacado">WhatsApp Oficial: <?= h($contactoSitio['telefono_intl']) ?></a></p>
                 </div>
             </div>
 
@@ -565,8 +566,8 @@ cabecera('Inicio', 'Consultoría contable y fiscal');
                 </span>
                 <div class="contacto-datos">
                     <h4>Correo Electrónico</h4>
-                    <p><a href="mailto:contacto@afmcontadores.com"
-                            class="contacto-destacado">contacto@afmcontadores.com</a></p>
+                    <p><a href="mailto:<?= h($contactoSitio['correo']) ?>"
+                            class="contacto-destacado"><?= h($contactoSitio['correo']) ?></a></p>
                 </div>
             </div>
         </div>

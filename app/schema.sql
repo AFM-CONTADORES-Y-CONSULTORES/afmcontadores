@@ -53,3 +53,9 @@ CREATE TABLE IF NOT EXISTS contacto_intentos (
 );
 
 CREATE INDEX IF NOT EXISTS idx_contacto_intentos_ip ON contacto_intentos (ip, hora);
+
+CREATE TABLE IF NOT EXISTS sitio_config (
+  clave          TEXT PRIMARY KEY,
+  valor          TEXT NOT NULL,
+  actualizado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
