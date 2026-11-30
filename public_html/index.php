@@ -10,35 +10,10 @@ function calcular_isr_2026(
     float $ingreso,
     string $periodicidad
 ): array {
-    $tarifas = [
-        'mensual' => [
-            [0.01, 844.59, 0.00, 1.92],
-            [844.60, 7168.51, 16.22, 6.40],
-            [7168.52, 12598.02, 420.95, 10.88],
-            [12598.03, 14644.64, 1011.68, 16.00],
-            [14644.65, 17533.64, 1339.14, 17.92],
-            [17533.65, 35362.83, 1856.84, 21.36],
-            [35362.84, 55736.68, 5665.16, 23.52],
-            [55736.69, 106410.50, 10457.09, 30.00],
-            [106410.51, 141880.66, 25659.23, 32.00],
-            [141880.67, 425641.99, 37009.69, 34.00],
-            [425642.00, INF, 133488.54, 35.00],
-        ],
-
-        'quincenal' => [
-            [0.01, 416.70, 0.00, 1.92],
-            [416.71, 3537.15, 7.95, 6.40],
-            [3537.16, 6216.15, 207.75, 10.88],
-            [6216.16, 7225.95, 499.20, 16.00],
-            [7225.96, 8651.40, 660.75, 17.92],
-            [8651.41, 17448.75, 916.20, 21.36],
-            [17448.76, 27501.60, 2795.25, 23.52],
-            [27501.61, 52505.25, 5159.70, 30.00],
-            [52505.26, 70006.95, 12660.75, 32.00],
-            [70006.96, 210020.70, 18261.30, 34.00],
-            [210020.71, INF, 65866.05, 35.00],
-        ],
-    ];
+    static $tarifas = null;
+    if ($tarifas === null) {
+        $tarifas = require APP_PATH . '/tarifas/isr_2026.php';
+    }
 
     if (
         !isset($tarifas[$periodicidad]) ||
@@ -151,6 +126,12 @@ if ($esFormularioIsr) {
 }
 
 if ($metodo === 'POST' && !$esFormularioIsr) {
+    $honeypot = trim((string)(isset($_POST['sitio_web']) ? $_POST['sitio_web'] : ''));
+    if ($honeypot !== '') {
+        $_SESSION['contacto_exito'] = 'Tu consulta ha sido enviada con éxito. Nos pondremos en contacto contigo a la brevedad.';
+        redirigir('/#contacto');
+    }
+
     $form['nombre']   = trim((string)(isset($_POST['nombre']) ? $_POST['nombre'] : ''));
     $form['correo']   = trim((string)(isset($_POST['correo']) ? $_POST['correo'] : ''));
     $form['telefono'] = trim((string)(isset($_POST['telefono']) ? $_POST['telefono'] : ''));
@@ -160,6 +141,8 @@ if ($metodo === 'POST' && !$esFormularioIsr) {
 
     if (!csrf_valido()) {
         $contactoErrores[] = 'La sesión caducó. Por favor intenta enviar el formulario nuevamente.';
+    } elseif (contacto_bloqueado()) {
+        $contactoErrores[] = 'Has enviado varias consultas recientemente. Por favor espera unos minutos o contáctanos por WhatsApp.';
     }
     if ($form['nombre'] === '' || mb_strlen($form['nombre']) > 120) {
         $contactoErrores[] = 'Ingresa tu nombre completo.';
@@ -182,6 +165,7 @@ if ($metodo === 'POST' && !$esFormularioIsr) {
 
     if (!$contactoErrores) {
         try {
+            contacto_registrar_envio();
             enviar_correo_contacto([
                 'nombre'          => $form['nombre'],
                 'correo'          => $form['correo'],
@@ -193,12 +177,13 @@ if ($metodo === 'POST' && !$esFormularioIsr) {
             $_SESSION['contacto_exito'] = 'Tu consulta ha sido enviada con éxito. Nos pondremos en contacto contigo a la brevedad.';
             redirigir('/#contacto');
         } catch (Throwable $e) {
+            error_log('Error al enviar correo de contacto: ' . $e->getMessage());
             $contactoErrores[] = 'No se pudo enviar el mensaje en este momento. Por favor inténtalo más tarde o contáctanos por WhatsApp.';
         }
     }
 }
 
-cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos());
+cabecera('Inicio', 'Consultoría contable y fiscal');
 ?>
 <section id="inicio">
     <img src="/assets/img/hero-image.png" alt="Oficinas de AFM Contadores y Consultores" class="hero-img">
@@ -303,10 +288,7 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
     <div class="isr-contenido">
 
         <!-- Formulario -->
-        <section
-            class="isr-formulario"
-            aria-labelledby="isr-datos"
-        >
+        <section class="isr-formulario" aria-labelledby="isr-datos">
 
             <h2 id="isr-datos">
                 Datos de tu ingreso
@@ -318,15 +300,12 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
             </p>
 
             <?php if ($errorIsr !== ''): ?>
-                <p class="isr-alerta" role="alert">
-                    <?= h($errorIsr) ?>
-                </p>
+            <p class="isr-alerta" role="alert">
+                <?= h($errorIsr) ?>
+            </p>
             <?php endif; ?>
 
-            <form
-                method="post"
-                action="/#calculadora-isr"
-            >
+            <form method="post" action="/#calculadora-isr">
 
                 <?= csrf_campo() ?>
                 <input type="hidden" name="formulario" value="isr">
@@ -340,17 +319,8 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
 
                     <div class="isr-monto">
                         <span class="isr-simbolo" aria-hidden="true">$</span>
-                        <input
-                            type="number"
-                            id="ingreso"
-                            name="ingreso"
-                            min="0.01"
-                            max="999999999.99"
-                            step="0.01"
-                            placeholder="0.00"
-                            value="<?= h($ingresoIsr) ?>"
-                            required
-                        >
+                        <input type="number" id="ingreso" name="ingreso" min="0.01" max="999999999.99" step="0.01"
+                            placeholder="0.00" value="<?= h($ingresoIsr) ?>" required>
                     </div>
 
                     <small>
@@ -367,20 +337,13 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
                         <span class="isr-requerido">*</span>
                     </label>
 
-                    <select
-                        id="periodicidad"
-                        name="periodicidad"
-                        required
-                    >
+                    <select id="periodicidad" name="periodicidad" required>
 
                         <?php foreach ($periodosIsr as $clave => $nombre): ?>
 
-                            <option
-                                value="<?= h($clave) ?>"
-                                <?= $periodicidadIsr === $clave ? 'selected' : '' ?>
-                            >
-                                <?= h($nombre) ?>
-                            </option>
+                        <option value="<?= h($clave) ?>" <?= $periodicidadIsr === $clave ? 'selected' : '' ?>>
+                            <?= h($nombre) ?>
+                        </option>
 
                         <?php endforeach; ?>
 
@@ -389,10 +352,7 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
                 </div>
 
                 <!-- Botón original de AFM -->
-                <button
-                    type="submit"
-                    class="btn-enviar"
-                >
+                <button type="submit" class="btn-enviar">
                     Calcular ISR
                 </button>
 
@@ -400,19 +360,13 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
         </section>
 
         <!-- Resultados -->
-        <section
-            class="isr-resultados"
-            aria-labelledby="isr-resultado-titulo"
-        >
+        <section class="isr-resultados" aria-labelledby="isr-resultado-titulo">
 
             <h2 id="isr-resultado-titulo">
                 Resultado de la estimación
             </h2>
 
-            <div
-                class="isr-resultado-principal"
-                aria-live="polite"
-            >
+            <div class="isr-resultado-principal" aria-live="polite">
 
                 <span>
                     ISR según tarifa, antes de subsidio
@@ -655,6 +609,10 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
 
         <form action="/#contacto" method="post" class="form-contacto">
             <?= csrf_campo() ?>
+            <div class="campo-verificacion" aria-hidden="true">
+                <label for="sitio_web">Sitio web</label>
+                <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form-fila">
                 <div class="form-campo">
                     <label for="nombre">Nombre Completo <span class="requerido">*</span></label>
@@ -708,10 +666,10 @@ cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos()
 </section>
 
 <script>
-(function () {
+(function() {
     const ingreso = document.getElementById('ingreso');
     if (!ingreso) return;
-    ingreso.addEventListener('blur', function () {
+    ingreso.addEventListener('blur', function() {
         if (this.value.trim() === '') return;
         const numero = Number(this.value);
         if (Number.isFinite(numero) && numero >= 0 && numero <= 999999999.99) {

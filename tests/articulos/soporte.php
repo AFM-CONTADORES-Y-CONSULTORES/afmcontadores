@@ -39,4 +39,3 @@ function datos_prueba($titulo, $publicado = 1)
         'imagen' => null, 'publicado' => $publicado,
     ];
 }
-

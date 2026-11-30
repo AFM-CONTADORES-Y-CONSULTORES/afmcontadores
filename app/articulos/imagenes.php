@@ -1,7 +1,7 @@
 <?php
 
-const ARTICULOS_IMAGEN_MAX = 5242880;
-const ARTICULOS_IMAGEN_DIMENSION_MAX = 4096;
+const ARTICULOS_IMAGEN_MAX = 3670016;
+const ARTICULOS_IMAGEN_DIMENSION_MAX = 2560;
 
 function articulos_imagen_validar(array $archivo)
 {
@@ -11,10 +11,10 @@ function articulos_imagen_validar(array $archivo)
     }
     if ($error !== UPLOAD_ERR_OK || !isset($archivo['tmp_name'], $archivo['size'])
         || !is_string($archivo['tmp_name']) || !is_uploaded_file($archivo['tmp_name'])) {
-        return 'No se pudo recibir la imagen. Vuelve a seleccionarla (máximo 5 MB).';
+        return 'No se pudo recibir la imagen. Vuelve a seleccionarla (máximo 3.5 MB).';
     }
     if ($archivo['size'] > ARTICULOS_IMAGEN_MAX || filesize($archivo['tmp_name']) > ARTICULOS_IMAGEN_MAX) {
-        return 'La imagen no debe superar 5 MB.';
+        return 'La imagen no debe superar 3.5 MB.';
     }
     $tipo = (new finfo(FILEINFO_MIME_TYPE))->file($archivo['tmp_name']);
     $medidas = @getimagesize($archivo['tmp_name']);
@@ -23,7 +23,7 @@ function articulos_imagen_validar(array $archivo)
         return 'Selecciona una imagen JPG, PNG o WebP válida.';
     }
     if ($medidas[0] > ARTICULOS_IMAGEN_DIMENSION_MAX || $medidas[1] > ARTICULOS_IMAGEN_DIMENSION_MAX) {
-        return 'La imagen no debe superar 4096 × 4096 píxeles.';
+        return 'La imagen no debe superar 2560 × 2560 píxeles.';
     }
     return null;
 }

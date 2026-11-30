@@ -30,6 +30,34 @@ function articulos_minutos_lectura($html)
     return max(1, (int)ceil(count($palabras[0]) / 200));
 }
 
+function articulos_resumen_visible(array $articulo, $max = null)
+{
+    $limite = $max !== null ? max(1, (int)$max) : (defined('ARTICULOS_RESUMEN_MAX') ? ARTICULOS_RESUMEN_MAX : 140);
+    $resumen = isset($articulo['resumen']) ? trim((string)$articulo['resumen']) : '';
+    if ($resumen !== '') {
+        return $resumen;
+    }
+    $html = isset($articulo['contenido_html']) ? (string)$articulo['contenido_html'] : '';
+    if ($html === '' && !empty($articulo['contenido_md'])) {
+        $html = articulos_renderizar($articulo['contenido_md']);
+    }
+    if ($html === '') {
+        return '';
+    }
+    $separado = preg_replace('/<(?:br\b[^>]*|\/(?:p|h[1-6]|li|blockquote|div))>/i', ' ', $html);
+    $texto = html_entity_decode(strip_tags($separado), ENT_QUOTES, 'UTF-8');
+    $texto = trim((string)preg_replace('/[\s\p{Z}\x{200B}\x{FEFF}]+/u', ' ', $texto));
+    if ($texto === '' || mb_strlen($texto, 'UTF-8') <= $limite) {
+        return $texto;
+    }
+    $recorte = mb_substr($texto, 0, max(1, $limite - 1), 'UTF-8');
+    $espacio = mb_strrpos($recorte, ' ', 0, 'UTF-8');
+    if ($espacio !== false && $espacio >= (int)($limite * 0.6)) {
+        $recorte = mb_substr($recorte, 0, $espacio, 'UTF-8');
+    }
+    return rtrim($recorte, " \t\n\r\0\x0B.,;:") . '…';
+}
+
 /** Restringe imágenes incluso cuando Markdown se envía fuera del editor visual. */
 class ArticulosParsedown extends Parsedown
 {

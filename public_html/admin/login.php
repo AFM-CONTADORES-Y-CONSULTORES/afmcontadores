@@ -2,7 +2,7 @@
 require dirname(__DIR__, 2) . '/app/bootstrap.php';
 
 if (usuario_actual()) {
-    redirigir('/admin/');
+    redirigir('/');
 }
 
 $error = '';
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (string)(isset($_POST['password']) ? $_POST['password'] : '')
         );
         if ($r === 'ok') {
-            redirigir('/admin/');
+            redirigir('/');
         }
         $error = ($r === 'bloqueado')
             ? 'Demasiados intentos. Espera 15 minutos.'
@@ -28,11 +28,11 @@ cabecera('Acceso', '', true);
 <h1>Acceso</h1>
 <?php if ($error): ?><div class="error"><?= h($error) ?></div><?php endif; ?>
 <form method="post" autocomplete="off">
-  <?= csrf_campo() ?>
-  <label for="correo">Correo</label>
-  <input type="email" id="correo" name="correo" required autofocus>
-  <label for="password">Contraseña</label>
-  <input type="password" id="password" name="password" required>
-  <button type="submit">Entrar</button>
+    <?= csrf_campo() ?>
+    <label for="correo">Correo</label>
+    <input type="email" id="correo" name="correo" required autofocus>
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Entrar</button>
 </form>
 <?php pie();

@@ -1,7 +1,7 @@
 <?php
 
-const ARTICULOS_TITULO_MAX = 180;
-const ARTICULOS_RESUMEN_MAX = 500;
+const ARTICULOS_TITULO_MAX = 70;
+const ARTICULOS_RESUMEN_MAX = 140;
 const ARTICULOS_CONTENIDO_MAX = 100000;
 
 /** Solo admite los campos editables; autor, slug y publicación se deciden en servidor. */

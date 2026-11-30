@@ -12,6 +12,6 @@ $contadores = [
     'borradores' => articulos_contar(db(), 0),
 ];
 $mensaje = articulos_leer_flash();
-cabecera('Gestión de artículos', '', true, articulos_recursos());
+cabecera('Gestión de artículos', '', true, articulos_recursos(false, true));
 require APP_PATH . '/vistas/articulos/gestion.php';
 pie();

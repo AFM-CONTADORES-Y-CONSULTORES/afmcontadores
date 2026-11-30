@@ -57,7 +57,7 @@ Historias: [crear](https://trello.com/c/O6ftZnC8),
 | --- | --- |
 | C1 | Publicar con título, texto e imagen válidos: aparece una vez en gestión y Novedades, asociado al administrador. |
 | C2 | Publicar sin título, contenido o imagen; probar título y contenido con espacios: se bloquea y se señalan los campos. |
-| C3 | Probar límites y archivos falsos, mayores de 5 MB o de 4096 px: se rechazan sin guardar; se conserva el texto. |
+| C3 | Probar límites y archivos falsos, mayores de 3.5 MB o de 2560 px: se rechazan sin guardar; se conserva el texto. |
 | C4 | Publicar: se muestra confirmación y recargar el resultado no duplica el artículo. |
 | Q1 | En Novedades, comprobar imagen, título, resumen cuando exista, autor, fecha y enlace de lectura. |
 | Q2 | Abrir el detalle: comprobar título, autor, fecha, minutos y contenido con negrita, cursiva, H2, lista, cita, enlace e imagen. La imagen destacada solo aparece en las tarjetas de Novedades y en la miniatura del formulario; no se añade al detalle ni a la vista previa administrativa. |
