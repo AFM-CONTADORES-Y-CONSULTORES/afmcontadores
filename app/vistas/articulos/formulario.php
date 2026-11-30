@@ -21,7 +21,7 @@
                 value="<?= h($valores['titulo']) ?>" aria-describedby="titulo-ayuda titulo-error"
                 <?= isset($errores['titulo']) ? 'aria-invalid="true"' : '' ?>>
             <span id="titulo-ayuda" class="art-ayuda" data-contador="titulo"
-                data-max="<?= ARTICULOS_TITULO_MAX ?>"><?= mb_strlen($valores['titulo'], 'UTF-8') ?> / <?= ARTICULOS_TITULO_MAX ?> caracteres (máximo 2 renglones en la tarjeta)</span>
+                data-max="<?= ARTICULOS_TITULO_MAX ?>"><?= mb_strlen($valores['titulo'], 'UTF-8') ?> / <?= ARTICULOS_TITULO_MAX ?> caracteres</span>
             <span id="titulo-error"
                 class="art-error"><?= h(isset($errores['titulo']) ? $errores['titulo'] : '') ?></span>
         </div>
@@ -31,7 +31,7 @@
                 aria-describedby="resumen-ayuda resumen-error"
                 <?= isset($errores['resumen']) ? 'aria-invalid="true"' : '' ?>><?= h($valores['resumen']) ?></textarea>
             <span id="resumen-ayuda" class="art-ayuda" data-contador="resumen"
-                data-max="<?= ARTICULOS_RESUMEN_MAX ?>"><?= mb_strlen($valores['resumen'], 'UTF-8') ?> / <?= ARTICULOS_RESUMEN_MAX ?> caracteres (máximo 3 renglones en la tarjeta)</span>
+                data-max="<?= ARTICULOS_RESUMEN_MAX ?>"><?= mb_strlen($valores['resumen'], 'UTF-8') ?> / <?= ARTICULOS_RESUMEN_MAX ?> caracteres</span>
             <span id="resumen-error"
                 class="art-error"><?= h(isset($errores['resumen']) ? $errores['resumen'] : '') ?></span>
         </div>

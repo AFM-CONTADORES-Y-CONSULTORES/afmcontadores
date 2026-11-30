@@ -77,7 +77,10 @@ function articulos_listar_gestion(PDO $pdo, $publicado = null, $busqueda = '', $
 /** Para Novedades y relacionadas: el estado publicado no es controlable por el visitante. */
 function articulos_listar_publicados(PDO $pdo, $limite = 4, $excluirId = 0)
 {
-    $st = $pdo->prepare('SELECT ' . articulos_columnas() . ' FROM articulos a '
+    $st = $pdo->prepare('SELECT ' . articulos_columnas()
+        . ", CASE WHEN a.resumen = '' THEN a.contenido_html ELSE '' END AS contenido_html"
+        . ", CASE WHEN a.resumen = '' AND a.contenido_html = '' THEN a.contenido_md ELSE '' END AS contenido_md"
+        . ' FROM articulos a '
         . 'LEFT JOIN usuarios u ON u.usuario_id = a.usuario_id '
         . 'WHERE a.publicado = 1 AND a.articulo_id <> :excluir '
         . 'ORDER BY a.publicado_en DESC, a.articulo_id DESC LIMIT :limite');

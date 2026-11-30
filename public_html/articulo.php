@@ -11,6 +11,6 @@ if (!$articulo) {
     exit;
 }
 $relacionadas = articulos_listar_publicados(db(), 4, $articulo['articulo_id']);
-cabecera($articulo['titulo'], $articulo['resumen'], false, articulos_recursos());
+cabecera($articulo['titulo'], articulos_resumen_visible($articulo), false, articulos_recursos());
 require APP_PATH . '/vistas/articulos/detalle.php';
 pie();

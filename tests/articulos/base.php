@@ -34,6 +34,10 @@ $pruebas['Markdown conserva formato y bloquea HTML y protocolos peligrosos'] = f
     comprobar(strpos($html, '<script>') === false && strpos($html, 'href="javascript:') === false, 'Se emitió contenido ejecutable.');
     comprobar(articulos_minutos_lectura(str_repeat('<p>palabra</p>', 400)) === 2, 'Lectura incorrecta entre párrafos.');
     comprobar(articulos_minutos_lectura('') === 1, 'El mínimo de lectura es un minuto.');
+    $largoMd = "## Reforma fiscal\n\n" . str_repeat('Contenido informativo para empresas y contribuyentes. ', 5);
+    $extracto = articulos_resumen_visible(['resumen' => '', 'contenido_html' => articulos_renderizar($largoMd)]);
+    comprobar($extracto !== '' && mb_strlen($extracto, 'UTF-8') <= ARTICULOS_RESUMEN_MAX && strpos($extracto, '<') === false, 'Extracto automático inválido.');
+    comprobar(articulos_resumen_visible(['resumen' => 'Resumen propio', 'contenido_html' => '<p>Otro texto</p>']) === 'Resumen propio', 'No respetó el resumen explícito.');
 };
 $pruebas['consulta pública excluye borradores, inexistentes y artículo actual'] = function () {
     $pdo = base_prueba();
