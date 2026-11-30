@@ -6,11 +6,11 @@ require_once __DIR__ . '/contenido.php';
 function articulos_recursos($editor = false, $admin = false)
 {
     $recursos = [
-        'css' => ['/assets/fonts/articulos.css?v=2', '/assets/css/articulos.css?v=6'],
+        'css' => ['/assets/fonts/articulos.css?v=2', '/assets/css/articulos.css?v=7'],
         'js' => [],
     ];
     if ($admin || $editor) {
-        $recursos['js'][] = '/assets/js/articulos.js?v=1';
+        $recursos['js'][] = '/assets/js/articulos.js?v=2';
     }
     if ($editor) {
         array_unshift($recursos['css'], '/assets/vendor/quill/quill.snow.css');

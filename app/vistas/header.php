@@ -13,7 +13,7 @@ $adminAutenticado = (session_status() === PHP_SESSION_ACTIVE || isset($_COOKIE['
     <meta name="description" content="<?= h($descripcion) ?>"><?php endif; ?>
     <?php if ($noindex): ?>
     <meta name="robots" content="noindex, nofollow"><?php endif; ?>
-    <link rel="stylesheet" href="/assets/css/style.css?v=20261129-3">
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261129-6">
     <?php foreach (isset($recursos['css']) ? $recursos['css'] : [] as $hoja): ?>
     <link rel="stylesheet" href="<?= h($hoja) ?>">
     <?php endforeach; ?>

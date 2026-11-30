@@ -17,15 +17,21 @@
         <div class="art-campo">
             <label class="art-etiqueta-titulo" for="titulo">Título del artículo <span
                     aria-hidden="true">*</span></label>
-            <input id="titulo" name="titulo" maxlength="180" required value="<?= h($valores['titulo']) ?>"
-                aria-describedby="titulo-error" <?= isset($errores['titulo']) ? 'aria-invalid="true"' : '' ?>>
+            <input id="titulo" name="titulo" maxlength="<?= ARTICULOS_TITULO_MAX ?>" required
+                value="<?= h($valores['titulo']) ?>" aria-describedby="titulo-ayuda titulo-error"
+                <?= isset($errores['titulo']) ? 'aria-invalid="true"' : '' ?>>
+            <span id="titulo-ayuda" class="art-ayuda" data-contador="titulo"
+                data-max="<?= ARTICULOS_TITULO_MAX ?>"><?= mb_strlen($valores['titulo'], 'UTF-8') ?> / <?= ARTICULOS_TITULO_MAX ?> caracteres (máximo 2 renglones en la tarjeta)</span>
             <span id="titulo-error"
                 class="art-error"><?= h(isset($errores['titulo']) ? $errores['titulo'] : '') ?></span>
         </div>
         <div class="art-campo">
             <label for="resumen">Resumen (opcional)</label>
-            <textarea id="resumen" name="resumen" rows="2" maxlength="500" aria-describedby="resumen-error"
+            <textarea id="resumen" name="resumen" rows="3" maxlength="<?= ARTICULOS_RESUMEN_MAX ?>"
+                aria-describedby="resumen-ayuda resumen-error"
                 <?= isset($errores['resumen']) ? 'aria-invalid="true"' : '' ?>><?= h($valores['resumen']) ?></textarea>
+            <span id="resumen-ayuda" class="art-ayuda" data-contador="resumen"
+                data-max="<?= ARTICULOS_RESUMEN_MAX ?>"><?= mb_strlen($valores['resumen'], 'UTF-8') ?> / <?= ARTICULOS_RESUMEN_MAX ?> caracteres (máximo 3 renglones en la tarjeta)</span>
             <span id="resumen-error"
                 class="art-error"><?= h(isset($errores['resumen']) ? $errores['resumen'] : '') ?></span>
         </div>

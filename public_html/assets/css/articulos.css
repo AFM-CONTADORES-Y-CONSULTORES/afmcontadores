@@ -470,6 +470,10 @@
   font-weight: 400;
   color: var(--color-secundario-dark);
 }
+.art-campo > .art-ayuda {
+  display: block;
+  margin-top: 6px;
+}
 .art-formulario-acciones {
   display: flex;
   align-items: center;
@@ -516,6 +520,7 @@
 
 .art-detalle h1 {
   max-width: 1000px;
+  overflow-wrap: anywhere;
 }
 .art-metadatos {
   display: flex;
@@ -583,6 +588,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .art-relacionadas a:hover h3 {
   color: var(--color-primario-normal);

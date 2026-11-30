@@ -10,11 +10,11 @@ $pruebas['obligatorios, Unicode y conservación de texto'] = function () {
     comprobar(!$valido['errores'] && $valido['datos']['resumen'] === '', 'El resumen debe ser opcional.');
 };
 $pruebas['límites y datos malformados sin asignación masiva'] = function () {
-    $mal = articulos_validar(['titulo' => ['array'], 'contenido_md' => "\xff", 'resumen' => str_repeat('á', 501)]);
+    $mal = articulos_validar(['titulo' => ['array'], 'contenido_md' => "\xff", 'resumen' => str_repeat('á', ARTICULOS_RESUMEN_MAX + 1)]);
     comprobar(count($mal['errores']) === 3, 'Se aceptaron valores malformados.');
-    $largo = articulos_validar(['titulo' => str_repeat('á', 181), 'contenido_md' => str_repeat('x', 100001)]);
+    $largo = articulos_validar(['titulo' => str_repeat('á', ARTICULOS_TITULO_MAX + 1), 'contenido_md' => str_repeat('x', 100001)]);
     comprobar(isset($largo['errores']['titulo'], $largo['errores']['contenido_md']), 'No se aplicaron límites.');
-    $limite = articulos_validar(['titulo' => str_repeat('á', 180), 'resumen' => str_repeat('é', 500), 'contenido_md' => str_repeat('x', 100000), 'usuario_id' => 99, 'publicado' => 1]);
+    $limite = articulos_validar(['titulo' => str_repeat('á', ARTICULOS_TITULO_MAX), 'resumen' => str_repeat('é', ARTICULOS_RESUMEN_MAX), 'contenido_md' => str_repeat('x', 100000), 'usuario_id' => 99, 'publicado' => 1]);
     comprobar(!$limite['errores'], 'Se contaron bytes en lugar de caracteres.');
     comprobar(!isset($limite['datos']['usuario_id'], $limite['datos']['publicado']), 'Se admitieron campos del servidor.');
 };

@@ -46,3 +46,15 @@ if (confirmacionArticulo) {
     confirmacionArticulo.querySelector('[data-cancelar-eliminacion]').addEventListener('click', () => confirmacionArticulo.close());
     confirmacionArticulo.addEventListener('close', () => { if (origen) origen.focus(); });
 }
+
+document.querySelectorAll('[data-contador]').forEach(contador => {
+    const campo = document.getElementById(contador.dataset.contador);
+    const max = contador.dataset.max;
+    if (!campo || !max) return;
+    const sufijo = contador.textContent.replace(/^\d+\s*\/\s*\d+/, '');
+    const actualizar = () => {
+        contador.textContent = `${Array.from(campo.value).length} / ${max}${sufijo}`;
+    };
+    campo.addEventListener('input', actualizar);
+    actualizar();
+});
