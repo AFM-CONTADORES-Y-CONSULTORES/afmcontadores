@@ -115,10 +115,9 @@
                             </span>
                             <input type="email" id="correo_contacto" name="correo_contacto" maxlength="<?= ADMIN_CORREO_MAX ?>"
                                 required value="<?= h($valoresPerfil['correo_contacto']) ?>"
-                                aria-describedby="correo-ayuda correo-error"
+                                aria-describedby="correo-error"
                                 <?= isset($erroresPerfil['correo_contacto']) ? 'aria-invalid="true"' : '' ?>>
                         </div>
-                        <span id="correo-ayuda" class="cfg-ayuda">Se muestra en la página de inicio y el pie de página (no cambia tu correo de inicio de sesión).</span>
                         <span id="correo-error" class="cfg-error"><?= h(isset($erroresPerfil['correo_contacto']) ? $erroresPerfil['correo_contacto'] : '') ?></span>
                     </div>
 
@@ -134,10 +133,9 @@
                             <input type="tel" id="telefono_contacto" name="telefono_contacto"
                                 maxlength="<?= ADMIN_TELEFONO_MAX ?>" required
                                 value="<?= h($valoresPerfil['telefono_contacto']) ?>"
-                                aria-describedby="telefono-ayuda telefono-error"
+                                aria-describedby="telefono-error"
                                 <?= isset($erroresPerfil['telefono_contacto']) ? 'aria-invalid="true"' : '' ?>>
                         </div>
-                        <span id="telefono-ayuda" class="cfg-ayuda">Actualiza el número de teléfono y WhatsApp visibles en el sitio.</span>
                         <span id="telefono-error" class="cfg-error"><?= h(isset($erroresPerfil['telefono_contacto']) ? $erroresPerfil['telefono_contacto'] : '') ?></span>
                     </div>
 
