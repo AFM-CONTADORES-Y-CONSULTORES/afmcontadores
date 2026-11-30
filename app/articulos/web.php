@@ -3,12 +3,15 @@ require_once __DIR__ . '/repositorio.php';
 require_once __DIR__ . '/validacion.php';
 require_once __DIR__ . '/contenido.php';
 
-function articulos_recursos($editor = false)
+function articulos_recursos($editor = false, $admin = false)
 {
     $recursos = [
-        'css' => ['/assets/fonts/articulos.css', '/assets/css/articulos.css?v=4'],
-        'js' => ['/assets/js/articulos.js?v=1'],
+        'css' => ['/assets/fonts/articulos.css?v=2', '/assets/css/articulos.css?v=6'],
+        'js' => [],
     ];
+    if ($admin || $editor) {
+        $recursos['js'][] = '/assets/js/articulos.js?v=1';
+    }
     if ($editor) {
         array_unshift($recursos['css'], '/assets/vendor/quill/quill.snow.css');
         $recursos['js'] = array_merge([

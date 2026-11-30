@@ -1,4 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/montserrat-400.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/montserrat-500.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/montserrat-600.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/montserrat-700.ttf) format("truetype");
+}
 
 :root {
   /* Tipografía — Montserrat (Base: 16px · Scale: 1.25) */
@@ -554,6 +581,123 @@ nav a:hover {
 }
 
 /* 6. Novedades */
+.art-novedades {
+  padding-block: 4rem;
+}
+
+.art-novedades h2 {
+  margin: 0 0 2rem;
+  font-size: var(--text-39);
+  font-weight: 700;
+  line-height: var(--leading-heading);
+  color: var(--color-texto-normal);
+}
+
+.art-novedades .art-icono {
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: none;
+}
+
+.art-novedades .art-vacio {
+  text-align: center;
+  color: var(--color-secundario-dark);
+}
+
+.art-tarjetas {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  scroll-snap-type: x proximity;
+}
+
+.art-tarjeta {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 434px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  scroll-snap-align: start;
+}
+
+.art-tarjeta-imagen {
+  width: 100%;
+  height: 208px;
+  object-fit: cover;
+  background: #eaedff;
+}
+
+.art-tarjeta-cuerpo {
+  padding: 24px;
+}
+
+.art-tarjeta-metadatos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #595959;
+}
+
+.art-tarjeta-metadatos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.art-tarjeta h3 {
+  font: 700 20px/1.3 var(--font-sans);
+  margin: 12px 0;
+}
+
+.art-tarjeta p {
+  color: #595959;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.art-leer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  padding: 0 24px 24px;
+  margin-top: auto;
+  color: var(--color-primario-normal);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.art-leer:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .art-novedades {
+    padding-block: 2.5rem;
+  }
+
+  .art-novedades h2 {
+    font-size: var(--text-31);
+  }
+}
+
+@media (max-width: 480px) {
+  .art-tarjeta {
+    flex-basis: 88%;
+  }
+}
+
 /* 7. Nosotros */
 #nosotros {
   display: grid;

@@ -183,7 +183,7 @@ if ($metodo === 'POST' && !$esFormularioIsr) {
     }
 }
 
-cabecera('Inicio', 'Consultoría contable y fiscal', false, articulos_recursos());
+cabecera('Inicio', 'Consultoría contable y fiscal');
 ?>
 <section id="inicio">
     <img src="/assets/img/hero-image.png" alt="Oficinas de AFM Contadores y Consultores" class="hero-img">
