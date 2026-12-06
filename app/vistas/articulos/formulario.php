@@ -76,6 +76,26 @@
                     <button class="ql-link" type="button" aria-label="Enlace"><?= articulos_icono('enlace') ?></button>
                     <button type="button" data-insertar-imagen
                         aria-label="Insertar imagen mediante URL"><?= articulos_icono('subir') ?></button>
+                    <button type="button" data-insertar-tabla aria-label="Insertar tabla" title="Insertar tabla">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="3" y1="15" x2="21" y2="15"></line>
+                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                            <line x1="15" y1="3" x2="15" y2="21"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="art-tabla-controles" data-tabla-controles hidden aria-label="Acciones de tabla">
+                    <span>Tabla (fila 1 = encabezado):</span>
+                    <button type="button" data-tabla-accion="fila-arriba">+ Fila arriba</button>
+                    <button type="button" data-tabla-accion="fila-abajo">+ Fila abajo</button>
+                    <button type="button" data-tabla-accion="col-izq">+ Col. izq.</button>
+                    <button type="button" data-tabla-accion="col-der">+ Col. der.</button>
+                    <button type="button" data-tabla-accion="quitar-fila">Quitar fila</button>
+                    <button type="button" data-tabla-accion="quitar-col">Quitar col.</button>
+                    <button type="button" class="art-tabla-eliminar" data-tabla-accion="eliminar">Eliminar tabla</button>
                 </div>
                 <div data-editor></div>
             </div>
@@ -108,5 +128,26 @@
         <p class="art-error" role="alert"></p>
         <div class="art-dialogo-acciones"><button class="art-boton art-boton-suave" type="button"
                 data-cancelar-imagen>Cancelar</button><button class="art-boton">Insertar</button></div>
+    </form>
+</dialog>
+<dialog class="art-dialogo" data-dialogo-tabla aria-labelledby="dialogo-tabla-titulo">
+    <form>
+        <h2 id="dialogo-tabla-titulo">Insertar tabla</h2>
+        <p class="art-ayuda">La primera fila se mostrará como encabezado de la tabla.</p>
+        <div class="art-dialogo-grid">
+            <div>
+                <label for="tabla-filas">Filas (2–20)</label>
+                <input id="tabla-filas" type="number" min="2" max="20" value="3" required>
+            </div>
+            <div>
+                <label for="tabla-columnas">Columnas (1–10)</label>
+                <input id="tabla-columnas" type="number" min="1" max="10" value="3" required>
+            </div>
+        </div>
+        <p class="art-error" role="alert"></p>
+        <div class="art-dialogo-acciones">
+            <button class="art-boton art-boton-suave" type="button" data-cancelar-tabla>Cancelar</button>
+            <button class="art-boton">Insertar tabla</button>
+        </div>
     </form>
 </dialog>

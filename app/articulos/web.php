@@ -6,7 +6,7 @@ require_once __DIR__ . '/contenido.php';
 function articulos_recursos($editor = false, $admin = false)
 {
     $recursos = [
-        'css' => ['/assets/fonts/articulos.css?v=2', '/assets/css/articulos.css?v=7'],
+        'css' => ['/assets/fonts/articulos.css?v=2', '/assets/css/articulos.css?v=8'],
         'js' => [],
     ];
     if ($admin || $editor) {
@@ -16,7 +16,7 @@ function articulos_recursos($editor = false, $admin = false)
         array_unshift($recursos['css'], '/assets/vendor/quill/quill.snow.css');
         $recursos['js'] = array_merge([
             '/assets/vendor/quill/quill.js', '/assets/vendor/turndown/turndown.js',
-        ], $recursos['js'], ['/assets/js/articulos-editor.js?v=1']);
+        ], $recursos['js'], ['/assets/js/articulos-editor.js?v=2']);
     }
     return $recursos;
 }

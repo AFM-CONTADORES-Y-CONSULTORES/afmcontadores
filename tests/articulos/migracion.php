@@ -11,6 +11,8 @@ migrar_fecha_publicacion($pdo);
 $filas = $pdo->query('SELECT publicado_en FROM articulos ORDER BY articulo_id')->fetchAll(PDO::FETCH_COLUMN);
 comprobar($filas === ['2026-01-01 00:00:00', null], 'Migración o repetición incorrecta.');
 $pdo = base_prueba();
+$idDirecto = articulos_insertar($pdo, datos_prueba('Publicado directo', 1));
+comprobar(articulos_obtener_por_id($pdo, $idDirecto)['publicado_en'] !== null, 'Publicación directa sin fecha pública.');
 $id = articulos_insertar($pdo, datos_prueba('Borrador', 0));
 comprobar(articulos_obtener_por_id($pdo, $id)['publicado_en'] === null, 'Borrador con fecha pública.');
 articulos_publicar($pdo, $id);

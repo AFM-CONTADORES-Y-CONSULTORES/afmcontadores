@@ -10,9 +10,10 @@
     <a class="art-volver" href="/"><?= articulos_icono('volver') ?> Página principal</a>
     <?php endif; ?>
     <h1><?= h($articulo['titulo']) ?></h1>
+    <?php $fechaDetalle = !empty($articulo['publicado_en']) ? $articulo['publicado_en'] : (!empty($articulo['creado_en']) ? $articulo['creado_en'] : ''); ?>
     <div class="art-metadatos">
-        <?php if ($articulo['publicado_en']): ?><span><?= articulos_icono('calendario') ?><time
-                datetime="<?= h(str_replace(' ', 'T', $articulo['publicado_en']) . 'Z') ?>"><?= h(fecha_es($articulo['publicado_en'])) ?></time></span><?php else: ?><span>Borrador
+        <?php if ((int)$articulo['publicado'] === 1 && $fechaDetalle !== ''): ?><span><?= articulos_icono('calendario') ?><time
+                datetime="<?= h(str_replace(' ', 'T', $fechaDetalle) . 'Z') ?>"><?= h(fecha_es($fechaDetalle)) ?></time></span><?php else: ?><span>Borrador
             sin publicar</span><?php endif; ?>
         <span><?= articulos_icono('autor') ?><?= h($articulo['autor']) ?></span>
         <span><?= articulos_icono('reloj') ?><?= (int)$articulo['minutos_lectura'] ?>
@@ -31,8 +32,9 @@
             <a href="<?= !empty($vistaPrevia)
                 ? h('/admin/articulos/vista-previa.php?' . http_build_query(array_merge($contexto, ['id' => $relacionada['articulo_id']])))
                 : '/articulo.php?slug=' . rawurlencode($relacionada['slug']) ?>">
+                <?php $fechaRelacionada = !empty($relacionada['publicado_en']) ? $relacionada['publicado_en'] : (!empty($relacionada['creado_en']) ? $relacionada['creado_en'] : ''); ?>
                 <span
-                    class="art-fecha-relacionada"><?= articulos_icono('calendario-relacionada') ?><?= h(fecha_es($relacionada['publicado_en'])) ?></span>
+                    class="art-fecha-relacionada"><?= articulos_icono('calendario-relacionada') ?><?= h(fecha_es($fechaRelacionada)) ?></span>
                 <h3><?= h($relacionada['titulo']) ?></h3>
                 <span><?= (int)$relacionada['minutos_lectura'] ?> min de lectura</span>
             </a>
