@@ -83,7 +83,7 @@ function articulos_listar_publicados(PDO $pdo, $limite = 4, $excluirId = 0)
         . ' FROM articulos a '
         . 'LEFT JOIN usuarios u ON u.usuario_id = a.usuario_id '
         . 'WHERE a.publicado = 1 AND a.articulo_id <> :excluir '
-        . 'ORDER BY a.publicado_en DESC, a.articulo_id DESC LIMIT :limite');
+        . 'ORDER BY COALESCE(a.publicado_en, a.creado_en) DESC, a.articulo_id DESC LIMIT :limite');
     $st->bindValue(':excluir', (int)$excluirId, PDO::PARAM_INT);
     $st->bindValue(':limite', max(1, min(50, (int)$limite)), PDO::PARAM_INT);
     $st->execute();
@@ -112,13 +112,16 @@ function articulos_obtener_publicado(PDO $pdo, $slug)
 function articulos_insertar(PDO $pdo, array $datos)
 {
     $base = articulos_slug_base($datos['titulo']);
+    $esPublicado = !empty($datos['publicado']) ? 1 : 0;
     $sql = 'INSERT INTO articulos '
         . '(usuario_id, titulo, slug, resumen, minutos_lectura, contenido_md, contenido_html, imagen, publicado, publicado_en) '
-        . 'VALUES (:usuario_id, :titulo, :slug, :resumen, :minutos_lectura, :contenido_md, :contenido_html, :imagen, :publicado, CASE WHEN :publicado = 1 THEN CURRENT_TIMESTAMP ELSE NULL END)';
+        . 'VALUES (:usuario_id, :titulo, :slug, :resumen, :minutos_lectura, :contenido_md, :contenido_html, :imagen, :publicado, '
+        . ($esPublicado === 1 ? 'CURRENT_TIMESTAMP' : 'NULL') . ')';
     $parametros = [];
-    foreach (['usuario_id', 'titulo', 'resumen', 'minutos_lectura', 'contenido_md', 'contenido_html', 'imagen', 'publicado'] as $campo) {
+    foreach (['usuario_id', 'titulo', 'resumen', 'minutos_lectura', 'contenido_md', 'contenido_html', 'imagen'] as $campo) {
         $parametros[$campo] = $datos[$campo];
     }
+    $parametros['publicado'] = $esPublicado;
     $slug = $base;
     for ($intento = 0; $intento < 5; $intento++) {
         $parametros['slug'] = $slug;

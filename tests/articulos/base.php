@@ -32,6 +32,9 @@ $pruebas['Markdown conserva formato y bloquea HTML y protocolos peligrosos'] = f
     comprobar(strpos($html, '<h2>Encabezado</h2>') !== false && strpos($html, '<strong>Texto</strong>') !== false, 'Se perdió el formato.');
     comprobar(strpos($html, 'src="/uploads/articulos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"') !== false, 'Se perdió la imagen.');
     comprobar(strpos($html, '<script>') === false && strpos($html, 'href="javascript:') === false, 'Se emitió contenido ejecutable.');
+    $tablaHtml = articulos_renderizar("| Concepto | Tasa |\n| --- | --- |\n| **ISR** | <script>alert(1)</script> 30% |");
+    comprobar(strpos($tablaHtml, '<table>') !== false && strpos($tablaHtml, '<th>Concepto</th>') !== false && strpos($tablaHtml, '<td><strong>ISR</strong></td>') !== false, 'No renderizó tablas Markdown.');
+    comprobar(strpos($tablaHtml, '<script>') === false, 'Se emitió script dentro de una tabla.');
     comprobar(articulos_minutos_lectura(str_repeat('<p>palabra</p>', 400)) === 2, 'Lectura incorrecta entre párrafos.');
     comprobar(articulos_minutos_lectura('') === 1, 'El mínimo de lectura es un minuto.');
     $largoMd = "## Reforma fiscal\n\n" . str_repeat('Contenido informativo para empresas y contribuyentes. ', 5);
